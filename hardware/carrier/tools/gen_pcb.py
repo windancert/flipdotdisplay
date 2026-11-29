@@ -92,6 +92,18 @@ def build():
         lib, name = fpid.split(":")
         fp = pcbnew.FootprintLoad(f"{design.FP}/{lib}.pretty", name)
         fp.SetFPID(pcbnew.LIB_ID(lib, name))
+        if ref == "D1":  # bidirectional TVS: drop the cathode band, the K and the square pad 1
+            for it in list(fp.GraphicalItems()):
+                if isinstance(it, pcbnew.PCB_TEXT) and it.GetText() == "K":
+                    fp.Remove(it)
+                elif (isinstance(it, pcbnew.PCB_SHAPE) and it.GetStart().x == it.GetEnd().x
+                      and mm(2.2) < it.GetStart().x < mm(2.6)):
+                    fp.Remove(it)
+            fp.FindPadByNumber("1").SetShape(pcbnew.F_Cu, pcbnew.PAD_SHAPE_CIRCLE)
+            m = pcbnew.FP_3DMODEL()  # KiCad's DO-15 model has a band too: ours has none
+            m.m_Filename = "${KIPRJMOD}/3d/D_DO-15_Bidirectional.wrl"
+            fp.Models().clear()
+            fp.Models().push_back(m)
         fp.SetReference(ref)
         fp.SetValue(value)
         fp.SetPosition(pt(x, y))
@@ -299,6 +311,9 @@ def write_project():
     # KiCad 10 drops a footprint's ki_fp_filters field when it loads a board, so the
     # schematic parity check always reports it missing. Nothing else uses this check.
     dset.setdefault("rule_severities", {})["footprint_symbol_field_mismatch"] = "ignore"
+    # D1's footprint loses its cathode marks on purpose (bidirectional TVS), so it no
+    # longer matches the library copy.
+    dset["rule_severities"]["lib_footprint_mismatch"] = "ignore"
     dset["track_widths"] = [0.0, 0.3, 0.6, 0.8]
     dset["via_dimensions"] = [{"diameter": 0.0, "drill": 0.0}, {"diameter": 0.6, "drill": 0.3},
                               {"diameter": 1.0, "drill": 0.5}]

@@ -67,7 +67,7 @@ PARTS = [
     ("J3", "Connector:Screw_Terminal_01x02", "20V in (from PD trigger)",
      "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
      {1: "+20V", 2: "GND"}, (30.48, 50.8), (83.82, 79.375, 0), {}),
-    ("D1", "Device:D_Zener", "P6KE30CA", "Diode_THT:D_DO-15_P10.16mm_Horizontal",
+    ("D1", "Device:D_TVS", "P6KE30CA", "Diode_THT:D_DO-15_P10.16mm_Horizontal",
      {1: "+20V", 2: "GND"}, (55.88, 50.8), (68.58, 55.88, 0),
      {"Note": "Bidirectional TVS, 25.6 V standoff, either way round (Reichelt P6KE 30CA)"}),
     ("C1", "Device:C_Polarized", "470uF 35V", "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm",

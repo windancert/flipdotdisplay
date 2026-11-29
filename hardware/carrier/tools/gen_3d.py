@@ -1,10 +1,12 @@
-"""Write simple VRML models of the Keystone 5000-series miniature test points, one per
-colour, into ../3d. KiCad ships no model for these (only for the 5005-5009 compact
-ones), and Keystone offers none for download.
+"""Write simple VRML models into ../3d for parts KiCad has no fitting model for:
 
-The shape is approximate: a lead through the board, a coloured nylon body, a wire post
-and a loop of 2.54 mm outside and 1.27 mm inside diameter (the datasheet's 0.100" and
-0.050"), about 8 mm tall. Good enough to see where the loops stand and in which colour.
+- The Keystone 5000-series miniature test points, one per colour. KiCad ships a model
+  only for the 5005-5009 compact ones, and Keystone offers none for download. The shape
+  is approximate: a lead through the board, a coloured nylon body, a wire post and a
+  loop of 2.54 mm outside and 1.27 mm inside diameter (the datasheet's 0.100" and
+  0.050"), about 8 mm tall.
+- D1, a bidirectional TVS in DO-15: KiCad's DO-15 model prints a cathode band, which
+  would suggest D1 has a direction. Same body (7.6 x 3.6 mm), no band.
 """
 import math
 import os
@@ -47,7 +49,7 @@ def torus(R, r, zc):
     for i in range(N):
         for j in range(M):
             i2, j2 = (i + 1) % N, (j + 1) % M
-            faces.append((i * M + j, i2 * M + j, i2 * M + j2, i * M + j2))
+            faces.append((i * M + j, i * M + j2, i2 * M + j2, i2 * M + j))  # facing out
     return pts, faces
 
 
@@ -78,6 +80,32 @@ def main():
         with open(path, "w") as f:
             f.write("#VRML V2.0 utf8\n" + "".join(body))
         print("wrote", os.path.relpath(path, os.path.dirname(HERE)))
+
+    # D1: DO-15 lying flat between pads 10.16 mm apart, leads bent down into the holes
+    zc, pitch = 1.8, 10.16
+    body = [
+        shape(along_x(cylinder(1.8, 1.28, 8.88), zc), (0.12, 0.12, 0.13)),
+        shape(along_x(cylinder(0.4, 0.0, 1.28), zc), METAL),     # leads stop at the body
+        shape(along_x(cylinder(0.4, 8.88, pitch), zc), METAL),
+        shape(cylinder(0.4, -3.0, zc), METAL),
+        shape(moved(cylinder(0.4, -3.0, zc), pitch), METAL),
+    ]
+    path = os.path.join(OUT, "D_DO-15_Bidirectional.wrl")
+    with open(path, "w") as f:
+        f.write("#VRML V2.0 utf8\n" + "".join(body))
+    print("wrote", os.path.relpath(path, os.path.dirname(HERE)))
+
+
+def along_x(mesh, zc):
+    """Turn a cylinder built along z into one lying along x at height zc."""
+    pts, faces = mesh
+    # Swapping x and z mirrors the mesh, so reverse every face to keep it facing out
+    return [(z, y, zc + x) for x, y, z in pts], [tuple(reversed(f)) for f in faces]
+
+
+def moved(mesh, dx):
+    pts, faces = mesh
+    return [(x + dx, y, z) for x, y, z in pts], faces
 
 
 if __name__ == "__main__":
