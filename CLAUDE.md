@@ -306,8 +306,9 @@ NOT YET VERIFIED - do not assume:
       5 V, ~0.5 s later 9 V, then 20 V. (On a USB-A to C cable it gives 5 V only, as
       expected without PD.)
     So without the switch the display is only reliable on a charger that passed
-    this test. **Open item:** the switched rail is postponed (decided 2026-11-26),
-    not dropped; rev A has no switch for now. Revisit before ordering the board.
+    this test. **Decided 2026-11-27: no rail switch on rev A.** A failed plug-in is
+    harmless and obvious (the module's LED stays dark, replugging retries), so
+    charger compatibility is accepted as a known limit rather than fixed in hardware.
   - Without a rail check, a charger below 20 V or a module left on another voltage only
     makes dots fail to flip (lower voltage is safe for the coils). Firmware should
     therefore redraw every dot now and then, e.g. on each new P2000 message, so missed

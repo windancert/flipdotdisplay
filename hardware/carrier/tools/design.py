@@ -89,9 +89,9 @@ PARTS = [
      {1: "+20V", 2: "COIL_20V"}, (101.6, 76.2), (71.12, 49.0, 0),
      {"Note": "Vitrohm BW235, 0.1 ohm 10%, 2 W wirewound (Reichelt 2W DRAHT 0,1); "
               "a wire link if no current sense is wanted"}),
-    ("C4", "Device:C", "100nF", "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    ("C4", "Device:C", "100nF", "Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm",
      {1: "+3V3", 2: "GND"}, (276.86, 101.6), (15.24, 19.05, 90), {}),
-    ("C5", "Device:C", "100nF", "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    ("C5", "Device:C", "100nF", "Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm",
      {1: "+3V3", 2: "GND"}, (276.86, 177.8), (95.25, 19.05, 90), {}),
 ]
 
@@ -118,6 +118,14 @@ TESTPOINTS = [
     ("+20V", "I+", 71.12, 43.94), ("COIL_20V", "I-", 88.9, 43.94),
     ("VIN_BUCK", "VIN", 102.87, 66.04),
 ]
+# Loop colour per label, as ordered: Keystone 5117 blue for the strobes, 5116 green for
+# the other signals, 5004 yellow 3.3 V, 5003 orange 5 V side, 5001 black, 5000 red 20 V side.
+TP_COLOUR = {
+    "R-HI": "blue", "R-LO": "blue",
+    "ROW4": "green", "COL4": "green", "SEL0": "green", "SEL4": "green",
+    "3V3": "yellow", "5V": "orange", "VSYS": "orange", "GND": "black",
+    "20V": "red", "VIN": "red", "I+": "red", "I-": "red",
+}
 for i, (net, label, x, y) in enumerate(TESTPOINTS):
     PARTS.append((f"TP{i + 1}", "Connector:TestPoint", label,
                   "TestPoint:TestPoint_Keystone_5000-5004_Miniature", {1: net},

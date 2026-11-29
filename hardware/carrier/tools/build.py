@@ -44,6 +44,7 @@ def main():
     run(CLI, "sch", "export", "pdf", "-o", P + "_schematic.pdf", P + ".kicad_sch")
     if "--no-pcb" in sys.argv:
         return
+    run(sys.executable, os.path.join(HERE, "gen_3d.py"))
     run(KPY, os.path.join(HERE, "gen_pcb.py"))
     run(CLI, "pcb", "drc", "--schematic-parity", "--exit-code-violations", "-o", "drc.rpt", P + ".kicad_pcb")
 

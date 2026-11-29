@@ -110,6 +110,11 @@ def build():
         if ref.startswith("TP") or ref.startswith("H"):
             fp.Reference().SetVisible(False)
             fp.Value().SetVisible(False)
+        if ref.startswith("TP"):  # KiCad has no model for the miniature loops: ours, in colour
+            m = pcbnew.FP_3DMODEL()
+            m.m_Filename = f"${{KIPRJMOD}}/3d/TestPoint_Keystone_Miniature_{design.TP_COLOUR[value]}.wrl"
+            fp.Models().clear()
+            fp.Models().push_back(m)
         if ref == "J3":
             fp.Reference().SetPosition(pt(77.6, 77.5))
         board.Add(fp)
@@ -251,9 +256,10 @@ def add_silk(board):
             add_text(board, label, x, y + 3.2, 0.8)
         else:
             add_text(board, label, x + 4.0, y, 0.8)
-    add_text(board, "FLIPDOT S3 PICO DRIVER", 14.5, 62.0, 1.2, bold=True)
-    add_text(board, "rev A  2026-11", 14.5, 64.4, 1.0)
-    add_text(board, "20 V NEVER ON S3 PICO VSYS", 14.5, 66.4, 0.8)
+    # Top middle, between the test point row and the S3 Pico's USB plug
+    add_text(board, "FLIPDOT S3 PICO DRIVER", 52.71, 15.0, 1.2, bold=True)
+    add_text(board, "rev A  2026-11", 52.71, 17.6, 1.0)
+    add_text(board, "20 V NEVER ON S3 PICO VSYS", 52.71, 19.8, 0.8)
 
 
 def write_project():

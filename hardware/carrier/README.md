@@ -27,6 +27,7 @@ schematic), **not yet ordered or built**.
 | `flipdot_carrier_schematic.pdf`, `flipdot_carrier_layout.pdf` | for viewing without KiCad |
 | `flipdot_carrier_gerbers.zip` | the file a board maker needs |
 | `flipdot.kicad_sym` | project symbols: the ESP32-S3-Pico and a +20V power symbol |
+| `3d/` | approximate 3D models of the test point loops, one per colour (KiCad has none) |
 | `tools/` | the generator that makes all of the above (see the end) |
 
 ## Parts
@@ -44,10 +45,10 @@ schematic), **not yet ordered or built**.
 | C1 | 1 | 470 uF, 35 V or higher, radial, 12.5 mm max diameter, 5 mm lead spacing | coil rail bulk |
 | C2 | 1 | 4.7 uF, 50 V, radial, 5 mm diameter, 2 mm lead spacing | buck input |
 | C3 | 1 | 100 uF, 16 V, radial, 6.3 mm diameter, 2.5 mm lead spacing | buck output (keep under 220 uF) |
-| C4, C5 | 2 | 100 nF ceramic, 5 mm lead spacing | 3.3 V decoupling at each ribbon header |
+| C4, C5 | 2 | 100 nF ceramic, 50 V X7R, 2.5 mm lead spacing (Reichelt 22853) | 3.3 V decoupling at each ribbon header |
 | R1-R10 | 10 | 10k, 1/4 W | pull-downs: R1-R8 on COL-SEL0-7, R9 ROW-HIGH, R10 ROW-LOW |
-| R11 | 1 | 0.1 ohm, 10%, 2 W wirewound, Vitrohm BW235 (Reichelt 2W DRAHT 0,1), body 14.3 x 5.7 mm, 20.32 mm lead spacing | coil current sense; a wire link if not wanted |
-| TP1-TP15 | 15 | Keystone 5000-series miniature test point: 3x 5000 red, 2x 5001 black, 4x 5003 orange, 6x 5004 yellow | suggested: red 20V/I+/I-, black GND, orange VIN/5V/VSYS/3V3, yellow signals |
+| R11 | 1 | 0.1 ohm, 10%, 2 W wirewound, Vitrohm BW235 (Reichelt 2W DRAHT 0,1), body 14.3 x 5.7 mm, 20.32 mm lead spacing; or Ohmite 12FR100E (Mouser), 1 %, body 10.6 x 2.4 mm, leads bent to fit | coil current sense; a wire link if not wanted |
+| TP1-TP15 | 15 | Keystone miniature test point (not the compact 5005-5009 or 5121/5122, whose pins are too thick for the 1.0 mm holes): 2x 5117 blue, 4x 5116 green, 1x 5004 yellow, 2x 5003 orange, 2x 5001 black, 4x 5000 red | blue R-HI/R-LO, green ROW4/COL4/SEL0/SEL4, yellow 3V3, orange 5V/VSYS, black GND, red 20V/VIN/I+/I- |
 | - | 1 | Joy-IT COM-ZY12PDN-ST (Reichelt DEBO USB-PD 1) | off the board, two wires to J3 |
 
 ## Before ordering
@@ -109,8 +110,8 @@ Order only after the 20 V charger test (see CLAUDE.md, Power): if the charger do
 settle on 20 V with ~490 uF on the module's output, the board needs a coil-rail switch.
 **Result: it depends on the charger.** One charger failed about half the time with
 470 uF directly on the module's output, another passed every time (see CLAUDE.md).
-**Open item:** the switched coil rail (version 2 of the power page) is postponed, not
-dropped; this board has no switch yet. Decide before ordering.
+**Decided:** no switched coil rail. A failed plug-in harms nothing and shows as a dark
+LED on the PD module; replug, or use a charger that passed the test.
 
 ## Assembly
 
@@ -120,7 +121,7 @@ Solder the lowest parts first so the board lies flat on the bench:
 2. D2, D3: the band is the cathode, the silkscreen marks it with a K. D1 (bidirectional)
    goes either way round.
 3. C4, C5 (either way round), R11 (either way round), and the 15 test point loops
-   TP1-TP15 (either way round; the colours suggested in the parts list).
+   TP1-TP15 (either way round; colours as in the parts list and the 3D view).
 4. The two 1x20 female headers for the S3 Pico. Plug the S3 Pico into them first so they line
    up, then solder.
 5. J1, J2: the notch in the shroud goes on the side the silkscreen outline shows.
@@ -166,6 +167,8 @@ Gerbers and PDFs.
 - `tools/design.py` holds the parts, their connections and their positions on the board.
 - `tools/gen_sch.py` writes the schematic, `tools/gen_pcb.py` the board, using
   `tools/router.py`, a small autorouter.
+- `tools/gen_3d.py` writes the test point models in `3d/`; `design.TP_COLOUR` picks the
+  colour per test point.
 - `tools/render.py out.png` draws the copper to a PNG for a quick look.
 
 A rebuild overwrites the `.kicad_pcb`. To edit the board by hand in KiCad, do that from
