@@ -44,7 +44,7 @@ schematic), **not yet ordered or built**.
 | D2, D3 | 2 | 1N5819, DO-41 | Schottky; replace the SS34 and SS14 of the module plan |
 | C1 | 1 | 470 uF, 35 V or higher, radial, 12.5 mm max diameter, 5 mm lead spacing | coil rail bulk |
 | C2 | 1 | 4.7 uF, 50 V, radial, 5 mm diameter, 2 mm lead spacing | buck input |
-| C3 | 1 | 100 uF, 16 V, radial, 6.3 mm diameter, 2.5 mm lead spacing | buck output (keep under 220 uF) |
+| C3 | 1 | 100 uF, 16 V, radial, Panasonic EEU-FR1C101: 5 mm diameter, 2 mm lead spacing, leads bent slightly to the 2.5 mm holes (footprint drawn for 6.3 mm diameter) | buck output (keep under 220 uF) |
 | C4, C5 | 2 | 100 nF ceramic, 50 V X7R, 2.5 mm lead spacing (Reichelt 22853) | 3.3 V decoupling at each ribbon header |
 | R1-R10 | 10 | 10k, 1/4 W | pull-downs: R1-R8 on COL-SEL0-7, R9 ROW-HIGH, R10 ROW-LOW |
 | R11 | 1 | 0.1 ohm, 10%, 2 W wirewound, Vitrohm BW235 (Reichelt 2W DRAHT 0,1), body 14.3 x 5.7 mm, 20.32 mm lead spacing; or Ohmite 12FR100E (Mouser), 1 %, body 10.6 x 2.4 mm, leads bent to fit | coil current sense; a wire link if not wanted |
@@ -77,8 +77,8 @@ Labelled loops for a meter probe or a scope clip:
 | above R11, which sits above D1 | I+, I- (coil current) |
 
 VIN is the buck's input, behind D2. If 5V reads 0 V with 20V present, VIN tells the
-cases apart: about 0 V means D2 is in backwards or C2 is shorted; about 19.5 V means
-the R-78E itself.
+cases apart: about 0 V means D2 is in backwards or not connected; about 19.5 V means the
+R-78E itself, or a short on the 5 V side. (A shorted C2 would pull 20V down as well.)
 
 The strobes are the ones to watch on a scope: each pulse should be about 260 us, never
 more than the firmware's 400 us ceiling.
