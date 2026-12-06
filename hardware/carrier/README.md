@@ -99,6 +99,38 @@ connect + to I- and - to I+ (at that voltage the current can only flow through R
 read the current on the supply and the millivolts between I+ and I- on a multimeter, and
 divide. Use that value instead of 0.1 ohm when converting scope readings to amps.
 
+## Proposed: strobe pulse limiter (not on the board yet)
+
+A hardware time limit on the two strobes, so a hung or buggy firmware cannot hold a
+coil on (20 V across 16 ohm is 25 W). Each strobe goes GPIO - 220 ohm (R14/R15) -
+100 nF film (C6/C7) - a node with 10k (R12/R13) and a BAT85 (D4/D5, band on the node)
+to GND - two 74HC14 Schmitt gates in series (U3, C8 100 nF across pins 14/7, spare
+inputs 11 and 13 to GND) - the ribbon strobe pins, with R9/R10 and the R-HI/R-LO
+test points moving to the panel side. Normal pulses pass unchanged; a stuck strobe is
+cut off after RC of about 1 ms. Full design, timing and reasoning:
+https://claude.ai/artifact/B7pmrbcj2HZDT4kigm89AG
+
+**Breadboard, 2026-12-05** (S3 Pico on USB, no panels, no 20 V):
+
+| Test | ROW-HIGH | ROW-LOW |
+|------|----------|---------|
+| Normal pulses | 259.98 us, 68 captures | 259.97-259.98 us, 3.27 V, 63 captures |
+| Stuck strobe cut off after | 0.50, 0.82-0.92 ms (4 runs) | 0.57, ~0.87 ms (2 runs) |
+| Node after a falling edge | -0.42 to -0.46 V | not measured |
+| Stuck strobe released | no stray pulse | not tested |
+
+The idle strobe stays below 0.31 V meanwhile (probe crosstalk at the other channel's
+edges). The cut-off falls inside the predicted 0.5-1.8 ms, the earliest run right at
+the lower bound.
+
+**Open problem:** while the node ramps through the threshold, the output can oscillate
+at full swing, about 30 MHz, before it settles low: 32 us once on ROW-HIGH (clean on
+another run), 372 us on ROW-LOW, and over 3 ms with 100 uF added across pins 14/7, so
+supply bounce is not the cause. Likely (not verified): the output couples back into
+the high-impedance node. Fix to test next: 4.7 nF ceramic from each node to GND
+(C0G on the board), which takes about 5 % off the pulse step and barely changes the
+timing. Decide whether the limiter goes on rev A after that test.
+
 ## Ordering
 
 Planned maker: **Aisler** (Germany), 2-layer standard boards. Aisler reads KiCad files
