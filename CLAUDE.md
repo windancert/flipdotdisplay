@@ -239,6 +239,16 @@ VERIFIED by experiment:
   minimum under WiFi load. At plug-in the R-78E sees the PD's initial 5 V for ~0.4 s
   and its output sawtooths between ~2 and 4.3 V until the rail steps up, then
   overshoots to 5.7 V once. Diagonal wipe clean on every panel.
+- Breadboard power stage faults are contacts, not the design (2026-12-06). A reboot loop
+  on PD power (S3 Pico status LED flickering blue every ~1.8 s, no WiFi) had three
+  stacked causes: a USB-C cable that gave only ~16.5 V at the module, a flaky + wire
+  into the breadboard (up to 3.5 V lost between the module screw and C1), and the main
+  one, a bad S3 Pico GND contact (~15 ohm) that put the S3 Pico's ground 1.6 V above the
+  R-78E's pin 2, so it ran on ~2.9 V. Fixed with a second GND wire from the S3 Pico straight
+  to the R-78E's GND strip: rail 19.4 V, R-78E 5.00 V, VSYS 4.69 V (4.56 V min), 5/5
+  pings. Earlier (2026-11-30) a ~100 ohm contact at the module's wires gave the same
+  symptom with audible "trilling" from the PD module. When it acts up: measure the S3 Pico's
+  GND against R-78E pin 2 and the module screw against C1 before suspecting parts.
 - The panel shifts the COL-SEL lines by one position from input to output header
   (input 20-24 -> output 19-23, input 19 stays on the panel), measured with a
   continuity meter on one panel. This is why a chained panel answers on the next
@@ -327,6 +337,18 @@ NOT YET VERIFIED - do not assume:
   short edge opposite USB, between the GPIO39/40 and GPIO41/42 pins (user-confirmed).
   S3 Pico row spacing measured at 17.8 mm, matching the Raspberry Pi Pico footprint (17.78 mm).
   Not yet ordered; see its README for the remaining checks.
+- Strobe pulse limiter (proposed, not on rev A yet): a hardware time limit on ROW-HIGH
+  and ROW-LOW, so a hung firmware cannot hold a coil on. Per strobe: GPIO - 220 ohm -
+  100 nF film - node with 10k and BAT85 to GND - two 74HC14 Schmitt gates in series -
+  ribbon. Design page: https://claude.ai/artifact/B7pmrbcj2HZDT4kigm89AG; circuit and
+  results table in `hardware/carrier/README.md`. **Breadboard, 2026-12-05** (no panels,
+  no 20 V): both channels pass the 260 us pulses unchanged (259.97-259.98 us) and cut off
+  a stuck strobe at 0.50-0.92 ms (predicted 0.5-1.8 ms); release gives no stray pulse
+  (ROW-HIGH; ROW-LOW not tested). **Open problem:** the cut-off edge can oscillate at
+  ~30 MHz full swing, from none to over 3 ms, worse on ROW-LOW. A 100 uF across the
+  74HC14's supply made it longer, so not supply bounce; likely the output coupling back
+  into the high-impedance node (not verified). Next: retest with 4.7 nF from each node
+  to GND, then decide whether it goes on rev A.
 - Coil supply chains through the ribbons (fine at 0.62 A peak on 28 AWG).
 - Star ground: coil return and logic return join at one point near the power input.
 
