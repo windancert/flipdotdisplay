@@ -372,8 +372,12 @@ NOT YET VERIFIED - do not assume:
   pin 7 moving -0.55 to +0.70 V against the rail at ~17 MHz while the node is tied to
   the rail. With a wire from pin 7 to the 4.7 nF's ground point: cut-off at 0.70 ms, a
   2.6 us burst of 6-70 ns spikes, then clean. Board rule: node caps and resistors
-  ground straight to the 74HC14's pin 7. Still to test: ROW-LOW with the fix, then
-  decide whether it goes on rev A. Details in `hardware/carrier/README.md`.
+  ground straight to the 74HC14's pin 7. **With the panels as load** (ROW-HIGH through
+  the limiter on the 4 x 2 display): all yellow and the staircase clean on all 8
+  panels, pulses 259.0-259.4 us at 3.29 V on ribbon pin 10, and a stuck strobe cut off
+  at 0.68 ms with one clean edge. Recommended (not yet decided): rev A with U3
+  socketed and a GPIO-to-ribbon solder jumper per strobe as bypass; strobe pulses must
+  stay under ~0.45 ms. ROW-LOW with the fix not retested. Details in `hardware/carrier/README.md`.
 - Coil supply chains through the ribbons (fine at 0.62 A peak on 28 AWG).
 - Star ground: coil return and logic return join at one point near the power input.
 

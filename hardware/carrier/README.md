@@ -156,8 +156,22 @@ The remaining burst is far too short to build coil current (L/R ~290 us). **Boar
 rule:** route the node caps' (C 4.7 nF, C0G) and node resistors' ground straight to
 U3 pin 7 with C8 on pins 14/7, all on the ground plane, rather than through a long
 ground path. Stuck strobe released (jumper moved from 3.3 V to GND, 3 captures): the
-output stays below 0.2 V throughout, also while the input floats on the way. Not yet
-tested: ROW-LOW with the fix, and the 4.7 nF straight from pin 1 to pin 7.
+output stays below 0.2 V throughout, also while the input floats on the way.
+
+**With the panels as load, 2026-12-23** (ROW-HIGH through the limiter into ribbon pin 10
+of both ribbons, 4 x 2 display on PD power, limiter GND wired to the GND Wago; ROW-LOW
+still direct): the whole display goes yellow and the staircase test is clean on all 8
+panels. Pulses at pin 10 are 259.0-259.4 us for 260.0 us in, 3.29 V high, the rising
+edge ~1 us late (220 ohm with the 4.7 nF, plus the ribbons); each edge rings across the
+threshold 2-4 times within ~30 ns (overshoot to 3.59 / -0.59 V, ribbon reflections). A
+stuck strobe (firmware idle, so no coil selected) is cut off at 0.68 ms with a single
+clean edge and no burst. Not yet tested: ROW-LOW with the fix, and the 4.7 nF straight
+from pin 1 to pin 7.
+
+**Recommendation for rev A:** fit the limiter with the board rule above, U3 in a socket,
+and a solder jumper per strobe from the GPIO straight to the ribbon, so the board still
+works with U3 pulled if the limiter misbehaves. Strobe pulses must stay under ~0.45 ms
+(earliest cut-off measured 0.50 ms).
 
 ## Ordering
 
