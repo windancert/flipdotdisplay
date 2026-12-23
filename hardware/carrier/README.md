@@ -1,8 +1,9 @@
 # Flipdot S3 Pico driver, rev A
 
 A two-layer board that replaces the breadboard: it holds the Waveshare ESP32-S3-Pico in
-sockets, the two ribbon headers, the 10k pull-downs, the 20 V / 5 V power stage and a
-0.1 ohm resistor for measuring the coil current on a scope. The
+sockets, the two ribbon headers, the 10k pull-downs, the 20 V / 5 V power stage, a
+0.1 ohm resistor for measuring the coil current on a scope, and a hardware limit on the
+strobe pulse length (a 74HC14, see "Strobe pulse limiter"). The
 circuit is the bench wiring from `firmware/README.md` plus the module power plan in
 `CLAUDE.md`, so the firmware does not change. Everything is through-hole and can be
 soldered by hand. Board size 111 x 85 mm, four M3 holes.
@@ -11,8 +12,12 @@ Layout: ribbon B (COL-SEL4-7) on the left edge and ribbon A (COL-SEL0-3) on the 
 matching where each chain starts on the display: the top row's chain starts at its left
 end, and the bottom row is rotated, so its chain starts at the right end. The S3 Pico sits
 upright in the middle, USB towards the top edge, antenna at the bottom edge pointing away
-from the panels. The pull-downs are between the left header and the S3 Pico, the power stage
-below the shared lines on the right, with the 20 V screw terminal on the bottom edge.
+from the panels. The COL-SEL pull-downs stand upright in a row above the S3 Pico's USB
+end, the strobe limiter's pull-downs and diodes next to the left header, the limiter
+itself (U3) in the bottom-left corner with its test points along the left edge, the
+power stage below the shared lines on the right, with the 20 V screw terminal on the
+bottom edge. The board name sits along the top edge, right of the 3V3 and GND test
+points.
 
 Status: designed and checked by KiCad (ERC and DRC clean, the board matches the
 schematic), **not yet ordered or built**.
@@ -26,7 +31,7 @@ schematic), **not yet ordered or built**.
 | `flipdot_carrier.kicad_pcb` | board, placed and routed |
 | `flipdot_carrier_schematic.pdf`, `flipdot_carrier_layout.pdf` | for viewing without KiCad |
 | `flipdot_carrier_gerbers.zip` | the file a board maker needs |
-| `flipdot.kicad_sym` | project symbols: the ESP32-S3-Pico and a +20V power symbol |
+| `flipdot.kicad_sym` | project symbols: the ESP32-S3-Pico, a single-unit 74HC14 and a +20V power symbol |
 | `3d/` | approximate 3D models of the test point loops, one per colour (KiCad has none) |
 | `tools/` | the generator that makes all of the above (see the end) |
 
@@ -46,9 +51,18 @@ schematic), **not yet ordered or built**.
 | C2 | 1 | 4.7 uF, 50 V, radial, 5 mm diameter, 2 mm lead spacing | buck input |
 | C3 | 1 | 100 uF, 16 V, radial, Panasonic EEU-FR1C101: 5 mm diameter, 2 mm lead spacing, leads bent slightly to the 2.5 mm holes (footprint drawn for 6.3 mm diameter) | buck output (keep under 220 uF) |
 | C4, C5 | 2 | 100 nF ceramic, 50 V X7R, 2.5 mm lead spacing (Reichelt 22853) | 3.3 V decoupling at each ribbon header |
-| R1-R10 | 10 | 10k, 1/4 W | pull-downs: R1-R8 on COL-SEL0-7, R9 ROW-HIGH, R10 ROW-LOW |
+| R1-R10 | 10 | 10k, 1/4 W | pull-downs: R1-R8 on COL-SEL0-7, R9 ROW-HIGH, R10 ROW-LOW (ribbon side of the limiter; R9/R10 on 7.62 mm lead spacing) |
+| U3 | 1 | 74HC14, DIP-14 | strobe pulse limiter |
+| - | 1 | DIP-14 socket, 7.62 mm | for U3, so it can be pulled for the bypass |
+| R12, R13 | 2 | 10k, 1/4 W, 7.62 mm lead spacing | limiter node to GND, sets the cut-off with C6/C7 |
+| R14, R15 | 2 | 220 ohm, 1/4 W, 7.62 mm lead spacing | limiter input |
+| C6, C7 | 2 | 100 nF film (MKS2 or similar), 5 mm lead spacing, 7.2 x 2.5 mm body | limiter timing |
+| C8 | 1 | 100 nF ceramic, 50 V X7R, 2.5 mm lead spacing (as C4, C5) | U3 decoupling |
+| C9, C10 | 2 | 4.7 nF ceramic, C0G/NP0, 2.5 mm lead spacing | limiter node filter |
+| D4, D5 | 2 | BAT85, DO-35 | limiter node clamp, band on the node |
+| JP1, JP2 | 2 | none (two holes, 2.54 mm) | limiter bypass: a wire link, only with U3 pulled |
 | R11 | 1 | 0.1 ohm, 10%, 2 W wirewound, Vitrohm BW235 (Reichelt 2W DRAHT 0,1), body 14.3 x 5.7 mm, 20.32 mm lead spacing; or Ohmite 12FR100E (Mouser), 1 %, body 10.6 x 2.4 mm, leads bent to fit | coil current sense; a wire link if not wanted |
-| TP1-TP15 | 15 | Keystone miniature test point (not the compact 5005-5009 or 5121/5122, whose pins are too thick for the 1.0 mm holes): 2x 5117 blue, 4x 5116 green, 1x 5004 yellow, 2x 5003 orange, 2x 5001 black, 4x 5000 red | blue R-HI/R-LO, green ROW4/COL4/SEL0/SEL4, yellow 3V3, orange 5V/VSYS, black GND, red 20V/VIN/I+/I- |
+| TP1-TP20 | 20 | Keystone miniature test point (not the compact 5005-5009 or 5121/5122, whose pins are too thick for the 1.0 mm holes): 4x 5117 blue, 6x 5116 green, 1x 5004 yellow, 2x 5003 orange, 3x 5001 black, 4x 5000 red | blue R-HI/R-LO/G-HI/G-LO, green ROW4/COL4/SEL0/SEL4/N-HI/N-LO, yellow 3V3, orange 5V/VSYS, black GND, red 20V/VIN/I+/I- |
 | - | 1 | Joy-IT COM-ZY12PDN-ST (Reichelt DEBO USB-PD 1) | off the board, two wires to J3 |
 
 ## Before ordering
@@ -71,17 +85,24 @@ Labelled loops for a meter probe or a scope clip:
 
 | Where | Test points |
 |-------|-------------|
-| top edge, left of the USB plug | R-HI, R-LO (the two strobes), ROW4, COL4 (top address bits), SEL0, SEL4 (first panel on each ribbon) |
+| top edge, left of the USB plug | R-HI, R-LO (the two strobes, ribbon side of the limiter), ROW4, COL4 (top address bits), SEL0, SEL4 (first panel on each ribbon) |
 | top edge, right of the USB plug | 3V3, GND |
 | power corner, bottom right | 20V, VIN, 5V, VSYS, GND, top to bottom in the order the power flows |
 | above R11, which sits above D1 | I+, I- (coil current) |
+| left edge, below ribbon B | G-HI, G-LO (limiter input, the GPIOs), N-HI, N-LO (limiter nodes, U3 pins 3 and 5) |
+| bottom edge, below U3 | GND, next to U3 pin 7: the ground clip for limiter measurements |
 
 VIN is the buck's input, behind D2. If 5V reads 0 V with 20V present, VIN tells the
 cases apart: about 0 V means D2 is in backwards or not connected; about 19.5 V means the
 R-78E itself, or a short on the 5 V side. (A shorted C2 would pull 20V down as well.)
 
 The strobes are the ones to watch on a scope: each pulse should be about 260 us, never
-more than the firmware's 400 us ceiling.
+more than the firmware's 400 us ceiling. G-HI against R-HI (or G-LO against R-LO) shows
+the limiter: the same pulse, about 1 us later on the ribbon side. A stuck strobe stays
+high on G- but drops on R- after 0.5-0.9 ms, while N- shows the node decaying. Clip the
+probe grounds on the GND loop below U3: on the breadboard a far ground lead turned
+ground bounce into a misleading picture. A probe on N-HI/N-LO adds ~15 pF, nothing
+next to the 4.7 nF there.
 
 **Coil current.** The coils get their 20 V through R11 (0.1 ohm), which sits behind C1 so
 it carries the pulses themselves. Probe I+ on one channel and I- on another, both ground
@@ -99,16 +120,28 @@ connect + to I- and - to I+ (at that voltage the current can only flow through R
 read the current on the supply and the millivolts between I+ and I- on a multimeter, and
 divide. Use that value instead of 0.1 ohm when converting scope readings to amps.
 
-## Proposed: strobe pulse limiter (not on the board yet)
+## Strobe pulse limiter (on rev A)
 
 A hardware time limit on the two strobes, so a hung or buggy firmware cannot hold a
 coil on (20 V across 16 ohm is 25 W). Each strobe goes GPIO - 220 ohm (R14/R15) -
-100 nF film (C6/C7) - a node with 10k (R12/R13) and a BAT85 (D4/D5, band on the node)
-to GND - two 74HC14 Schmitt gates in series (U3, C8 100 nF across pins 14/7, spare
-inputs 11 and 13 to GND) - the ribbon strobe pins, with R9/R10 and the R-HI/R-LO
-test points moving to the panel side. Normal pulses pass unchanged; a stuck strobe is
-cut off after RC of about 1 ms. Full design, timing and reasoning:
+100 nF film (C6/C7) - a node with 10k (R12/R13), a BAT85 (D4/D5, band on the node)
+and 4.7 nF C0G (C9/C10) to GND - two 74HC14 Schmitt gates in series (U3, C8 100 nF
+at pins 14/7, spare inputs 11 and 13 to GND) - the ribbon strobe pins, with R9/R10
+and the R-HI/R-LO test points on the ribbon side. Normal pulses pass unchanged; a
+stuck strobe is cut off after about 0.5-0.9 ms, so strobe pulses must stay under
+~0.45 ms. Full design, timing and reasoning:
 https://claude.ai/artifact/B7pmrbcj2HZDT4kigm89AG
+
+On the board the gates differ from the breadboard so both node inputs sit next to the
+GND pin: ROW-HIGH runs U3 pins 3 > 4 > 1 > 2, ROW-LOW pins 5 > 6 > 9 > 8. The 4.7 nF
+node caps C9/C10 sit right at those pins, C10's ground running straight to pin 7 (see
+the board rule below): they are what counts at the oscillation's ~15-30 MHz. The slow
+node parts (R12/R13, D4/D5) and the ribbon-side pull-downs R9/R10 stand in a column
+next to ribbon B, about 15-25 mm of track from U3 (not tested that way on the
+breadboard). **Bypass:** if the limiter misbehaves, pull U3 from its socket and solder a
+wire link into JP1 (ROW-HIGH) and JP2 (ROW-LOW), bottom edge, marked BYPASS (NO U3):
+the GPIOs then drive the ribbons directly, as on the bench. Never fit the links with
+U3 in its socket: its outputs would fight the GPIOs.
 
 **Breadboard, 2026-12-05** (S3 Pico on USB, no panels, no 20 V):
 
@@ -191,11 +224,13 @@ LED on the PD module; replug, or use a charger that passed the test.
 
 Solder the lowest parts first so the board lies flat on the bench:
 
-1. R1-R10 (either way round).
+1. R1-R10, R12-R15 (either way round). D4, D5 (BAT85): the band on the side the
+   silkscreen marks.
 2. D2, D3: the band is the cathode, the silkscreen marks it with a K. D1 (bidirectional)
    goes either way round.
-3. C4, C5 (either way round), R11 (either way round), and the 15 test point loops
-   TP1-TP15 (either way round; colours as in the parts list and the 3D view).
+3. C4-C10 (either way round), the DIP-14 socket for U3 (notch as on the silkscreen),
+   R11 (either way round), and the 20 test point loops
+   TP1-TP20 (either way round; colours as in the parts list and the 3D view).
 4. The two 1x20 female headers for the S3 Pico. Plug the S3 Pico into them first so they line
    up, then solder.
 5. J1, J2: the notch in the shroud goes on the side the silkscreen outline shows.
@@ -217,9 +252,11 @@ With the S3 Pico **out** of its socket and no ribbons connected:
    - VSYS test point (also socket pin 39, right-hand row, second from the top):
      about 4.7 V (5 V minus the diode). **If this reads 20 V, stop.**
    - Every other socket pin: 0 V.
+   - With U3 in its socket: R-HI and R-LO 0 V, U3 pin 14 about 0 V too (the 3.3 V
+     comes from the S3 Pico, which is still out). JP1 and JP2 must be open.
 3. Unplug, insert the S3 Pico (USB towards the top edge), power up again. The
    status LED should go blue, then yellow and green as on the bench. The 3V3 test
-   point should now read about 3.3 V.
+   point should now read about 3.3 V, R-HI and R-LO 0 V.
 4. Unpower, then connect one ribbon between the board and a panel and check its
    orientation with a continuity meter, still unpowered: J3 - to the panel's ground
    plane (or its ribbon pin 1 or 2) must beep, J3 + to the panel's ground must not.

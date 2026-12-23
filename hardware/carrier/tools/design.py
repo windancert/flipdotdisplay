@@ -29,7 +29,7 @@ def ribbon(sels):
 # pin 18 sits next to the antenna, which wants as little copper around it as possible.
 PICO = {
     1: "SEL0", 2: "SEL1", 3: "GND", 4: "SEL2", 5: "SEL3", 6: "SEL4", 7: "SEL5",
-    9: "SEL6", 10: "SEL7", 17: "ROW_HIGH", 19: "ROW_LOW",
+    9: "SEL6", 10: "SEL7", 17: "RH_GPIO", 19: "RL_GPIO",
     21: "COL_HL", 22: "COL4", 24: "COL3", 25: "COL2", 26: "COL1", 27: "COL0",
     29: "ROW4", 31: "ROW3", 32: "ROW1", 34: "ROW2", 35: "ROW0",
     36: "+3V3", 38: "GND", 39: "VSYS",
@@ -95,14 +95,71 @@ PARTS = [
      {1: "+3V3", 2: "GND"}, (276.86, 177.8), (95.25, 19.05, 90), {}),
 ]
 
-# Each pull-down level with its S3 Pico pin where there is room (3.81 mm apart).
-PULLDOWN_Y = [31.75 + 3.81 * i for i in range(8)] + [72.39, 77.47]
+# The COL-SEL pull-downs stand upright in a row between the top test points and the
+# S3 Pico's USB end, 3.81 mm apart: signal pad at the bottom, GND pad at the top.
+PULLDOWN_X = [52.71 + 3.81 * (i - 3.5) for i in range(8)]
 PULLDOWNS = ["SEL0", "SEL1", "SEL2", "SEL3", "SEL4", "SEL5", "SEL6", "SEL7", "ROW_HIGH", "ROW_LOW"]
-for i, net in enumerate(PULLDOWNS):
+for i, net in enumerate(PULLDOWNS[:8]):
     PARTS.append((f"R{i + 1}", "Device:R", "10k",
                   "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
                   {1: net, 2: "GND"}, (50.8 + i * 20.32, 238.76),
-                  (38.1, PULLDOWN_Y[i], 180), {}))
+                  (round(PULLDOWN_X[i], 2), 25.4, 90), {}))
+
+# Strobe pulse limiter: a hardware time limit on ROW-HIGH and ROW-LOW, so a hung
+# firmware cannot hold a coil on. Per strobe: GPIO - 220 ohm - 100 nF film - node
+# (10k, BAT85 and 4.7 nF to GND) - two 74HC14 Schmitt gates in series - ribbon. Normal
+# pulses (260 us) pass unchanged; a stuck strobe is cut off after 0.5-0.9 ms (measured
+# on a breadboard, see README). The gates are picked so both node inputs (pins 3 and
+# 5) sit next to the GND pin 7: on the breadboard, ground bounce between the chip's
+# GND pin and the node's ground kept the gate oscillating at the cut-off. R9/R10 pull
+# the ribbon side down. JP1/JP2 bridge GPIO to ribbon with U3 pulled from its socket.
+LIM_X = 19.05  # U3 pin 1
+LIM_Y = 62.23
+R762 = "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+HC14 = {1: "RH_MID", 2: "ROW_HIGH", 3: "RH_NODE", 4: "RH_MID", 5: "RL_NODE", 6: "RL_MID",
+        7: "GND", 8: "ROW_LOW", 9: "RL_MID", 11: "GND", 13: "GND", 14: "+3V3"}
+PARTS += [
+    ("U3", "flipdot:74HC14", "74HC14", "Package_DIP:DIP-14_W7.62mm_Socket", HC14,
+     (345.44, 152.4), (LIM_X, LIM_Y, 0),
+     {"Note": "In a DIP-14 socket; pull it and bridge JP1/JP2 to bypass the limiter"}),
+    ("C8", "Device:C", "100nF", "Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm",
+     {1: "+3V3", 2: "GND"}, (370.84, 114.3), (24.13, 57.15, 180), {}),
+    # ROW-HIGH: GPIO38 in, U3 pins 3 > 4 > 1 > 2 out
+    ("R14", "Device:R", "220", R762, {1: "RH_GPIO", 2: "RH_AC"},
+     (299.72, 114.3), (38.1, 62.23, 180), {}),
+    ("C6", "Device:C", "100nF film", "Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",
+     {1: "RH_AC", 2: "RH_NODE"}, (314.96, 114.3), (35.56, 66.04, 180),
+     {"Note": "Film (MKS2 or similar), 5 mm pitch: sets the cut-off with R12"}),
+    ("R12", "Device:R", "10k", R762, {1: "RH_NODE", 2: "GND"},
+     (299.72, 139.7), (25.4, 39.37, 180), {}),
+    ("D4", "Device:D_Schottky", "BAT85", "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+     {1: "RH_NODE", 2: "GND"}, (314.96, 139.7), (25.4, 43.18, 180), {}),
+    ("C9", "Device:C", "4.7nF C0G", "Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm",
+     {1: "RH_NODE", 2: "GND"}, (330.2, 114.3), (15.24, 67.31, 270), {}),
+    # ROW-LOW: GPIO39 in, U3 pins 5 > 6 > 9 > 8 out
+    ("R15", "Device:R", "220", R762, {1: "RL_GPIO", 2: "RL_AC"},
+     (299.72, 165.1), (38.1, 69.85, 180), {}),
+    ("C7", "Device:C", "100nF film", "Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",
+     {1: "RL_AC", 2: "RL_NODE"}, (314.96, 165.1), (35.56, 73.66, 180),
+     {"Note": "Film (MKS2 or similar), 5 mm pitch: sets the cut-off with R13"}),
+    ("R13", "Device:R", "10k", R762, {1: "RL_NODE", 2: "GND"},
+     (299.72, 190.5), (25.4, 46.99, 180), {}),
+    ("D5", "Device:D_Schottky", "BAT85", "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+     {1: "RL_NODE", 2: "GND"}, (314.96, 190.5), (25.4, 50.8, 180), {}),
+    ("C10", "Device:C", "4.7nF C0G", "Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm",
+     {1: "RL_NODE", 2: "GND"}, (330.2, 190.5), (15.24, 72.39, 270), {}),
+    ("JP1", "Jumper:Jumper_2_Open", "Bypass ROW-HIGH", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+     {1: "RH_GPIO", 2: "ROW_HIGH"}, (370.84, 177.8), (29.21, 81.28, 90),
+     {"Note": "Leave open. Wire link only with U3 removed from its socket"}),
+    ("JP2", "Jumper:Jumper_2_Open", "Bypass ROW-LOW", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+     {1: "RL_GPIO", 2: "ROW_LOW"}, (370.84, 190.5), (35.56, 81.28, 90),
+     {"Note": "Leave open. Wire link only with U3 removed from its socket"}),
+]
+# The limiter's pull-downs and diodes stand in a column next to ribbon B, the node
+# parts lowest, nearest U3 (C9/C10 stay at the pins: they matter at high frequency).
+for i, net in ((8, "ROW_HIGH"), (9, "ROW_LOW")):
+    PARTS.append((f"R{i + 1}", "Device:R", "10k", R762, {1: net, 2: "GND"},
+                  (50.8 + i * 20.32, 238.76), (25.4, 31.75 + 3.81 * (i - 8), 180), {}))
 
 # Test points (Keystone 5000-series miniature loops): net, silkscreen label, board x, y.
 # Signals along the top edge left of the USB plug; 3.3 V and a GND right of it; 20 V,
@@ -117,11 +174,16 @@ TESTPOINTS = [
     ("VSYS", "VSYS", 102.87, 73.66), ("GND", "GND", 102.87, 77.47),
     ("+20V", "I+", 71.12, 43.94), ("COIL_20V", "I-", 88.9, 43.94),
     ("VIN_BUCK", "VIN", 102.87, 66.04),
+    # Strobe limiter: GPIO side (G-), node (N-), and a ground right below U3 pin 7.
+    ("RH_GPIO", "G-HI", 6.35, 53.34), ("RL_GPIO", "G-LO", 6.35, 57.15),
+    ("RH_NODE", "N-HI", 6.35, 60.96), ("RL_NODE", "N-LO", 6.35, 64.77),
+    ("GND", "GND", 21.59, 81.28),
 ]
 # Loop colour per label, as ordered: Keystone 5117 blue for the strobes, 5116 green for
 # the other signals, 5004 yellow 3.3 V, 5003 orange 5 V side, 5001 black, 5000 red 20 V side.
 TP_COLOUR = {
-    "R-HI": "blue", "R-LO": "blue",
+    "R-HI": "blue", "R-LO": "blue", "G-HI": "blue", "G-LO": "blue",
+    "N-HI": "green", "N-LO": "green",
     "ROW4": "green", "COL4": "green", "SEL0": "green", "SEL4": "green",
     "3V3": "yellow", "5V": "orange", "VSYS": "orange", "GND": "black",
     "20V": "red", "VIN": "red", "I+": "red", "I-": "red",

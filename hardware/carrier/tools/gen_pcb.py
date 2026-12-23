@@ -25,6 +25,11 @@ POWER = {"GND": (0.8, 0.25, 1.0, 0.5), "+20V": (0.8, 0.25, 1.0, 0.5),
          "/VIN_BUCK": (0.6, 0.25, 1.0, 0.5), "+5V": (0.6, 0.25, 1.0, 0.5),
          "/VSYS": (0.6, 0.25, 1.0, 0.5), "+3V3": (0.6, 0.25, 1.0, 0.5)}
 SIGNAL = (0.3, 0.2, 0.6, 0.3)
+# Reference positions (x, y, angle) for the strobe limiter's parts; None hides it.
+LIMITER_REFS = {"U3": (design.LIM_X + 3.81, design.LIM_Y + 7.62, 90),
+                "C8": (22.88, 55.2, 0), "C9": (13.35, 68.56, 90), "C10": (13.35, 74.6, 90),
+                "C6": (33.06, 66.04, 0), "C7": (33.06, 73.66, 0),
+                "D4": (21.59, 43.18, 0), "D5": (21.59, 50.8, 0), "JP1": None, "JP2": None}
 
 
 def mm(v):
@@ -116,8 +121,12 @@ def build():
             f = fp.Reference()
             f.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
             f.SetTextThickness(mm(0.12))
-            f.SetPosition(pt(x - 5.08, y))
-            f.SetTextAngleDegrees(0)
+            if rot in (90, 270):  # upright: along the body
+                f.SetPosition(pt(x, y - 5.08 if rot == 90 else y + 5.08))
+                f.SetTextAngleDegrees(90)
+            else:
+                f.SetPosition(pt(x - 5.08, y))
+                f.SetTextAngleDegrees(0)
         # Test point labels say which net, and a mounting hole needs no name: no TPn or Hn clutter
         if ref.startswith("TP") or ref.startswith("H"):
             fp.Reference().SetVisible(False)
@@ -129,6 +138,16 @@ def build():
             fp.Models().push_back(m)
         if ref == "J3":
             fp.Reference().SetPosition(pt(77.6, 77.5))
+        if ref in LIMITER_REFS:  # the limiter is packed tight: labels inside the bodies
+            if LIMITER_REFS[ref] is None:
+                fp.Reference().SetVisible(False)
+            else:
+                rx, ry, ra = LIMITER_REFS[ref]
+                f = fp.Reference()
+                f.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
+                f.SetTextThickness(mm(0.12))
+                f.SetPosition(pt(rx, ry))
+                f.SetTextAngleDegrees(ra)
         board.Add(fp)
         for pad in fp.Pads():
             n = pin_net.get((ref, pad.GetNumber()))
@@ -179,7 +198,9 @@ def make_router(board, fps, nets):
     return r
 
 
-ORDER_FIRST = ["+20V", "/COIL_20V", "/VIN_BUCK", "+5V", "/VSYS", "+3V3", "/ROW_HIGH", "/ROW_LOW"]
+ORDER_FIRST = ["+20V", "/COIL_20V", "/VIN_BUCK", "+5V", "/VSYS", "+3V3",
+               "/RH_NODE", "/RL_NODE", "/RH_MID", "/RL_MID", "/RH_AC", "/RL_AC",
+               "/RH_GPIO", "/RL_GPIO", "/ROW_HIGH", "/ROW_LOW"]
 
 
 def route_all(r, nets):
@@ -256,22 +277,25 @@ def add_gnd_pour(board, netinfo):
 
 
 def add_silk(board):
-    add_text(board, "RIBBON B  COL-SEL 4-7", 13.5, 36.0, 1.0, angle=90)
+    add_text(board, "RIBBON B  COL-SEL 4-7", 12.4, 36.0, 1.0, angle=90)
     add_text(board, "RIBBON A  COL-SEL 0-3", 96.0, 36.0, 1.0, angle=90)
     add_text(board, "20V IN", 86.36, 69.6, 1.0)
     add_text(board, "+", 83.82, 71.6, 1.5, bold=True)
     add_text(board, "-", 88.9, 71.6, 1.5, bold=True)
-    add_text(board, "USB", 52.71, 26.0, 1.0)
+    add_text(board, "USB", 52.71, 27.6, 1.0)
     add_text(board, "ANTENNA END", 52.71, 84.0, 0.8)
+    add_text(board, "BYPASS (NO U3)", 34.3, 78.2, 0.8)
+    add_text(board, "JP1 HI", 30.48, 83.9, 0.8)
+    add_text(board, "JP2 LO", 36.83, 83.9, 0.8)
     for net, label, x, y in design.TESTPOINTS:
         if y < 10:
             add_text(board, label, x, y + 3.2, 0.8)
         else:
             add_text(board, label, x + 4.0, y, 0.8)
-    # Top middle, between the test point row and the S3 Pico's USB plug
-    add_text(board, "FLIPDOT S3 PICO DRIVER", 52.71, 15.0, 1.2, bold=True)
-    add_text(board, "rev A  2026-11", 52.71, 17.6, 1.0)
-    add_text(board, "20 V NEVER ON S3 PICO VSYS", 52.71, 19.8, 0.8)
+    # Top edge, right of the 3V3/GND test points
+    add_text(board, "FLIPDOT S3 PICO DRIVER", 86.0, 2.8, 1.2, bold=True)
+    add_text(board, "rev A  2026-11", 86.0, 5.3, 1.0)
+    add_text(board, "20 V NEVER ON S3 PICO VSYS", 86.0, 7.5, 0.8)
 
 
 def write_project():

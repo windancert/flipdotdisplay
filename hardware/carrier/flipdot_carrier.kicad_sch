@@ -3398,6 +3398,490 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "flipdot:74HC14"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 12.7 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "74HC14"
+				(at 0 -12.7 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_DIP:DIP-14_W7.62mm_Socket"
+				(at 0 -15.24 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc14.pdf"
+				(at 0 -17.78 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Hex Schmitt-trigger inverter, pins as on the DIP"
+				(at 0 -20.32 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "74HC14_0_1"
+				(rectangle
+					(start -7.62 10.16)
+					(end 7.62 -10.16)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "74HC14_1_1"
+				(pin input line
+					(at -12.7 7.62 0)
+					(length 5.08)
+					(name "1A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -12.7 5.08 0)
+					(length 5.08)
+					(name "1Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 2.54 0)
+					(length 5.08)
+					(name "2A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -12.7 0 0)
+					(length 5.08)
+					(name "2Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 -2.54 0)
+					(length 5.08)
+					(name "3A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -12.7 -5.08 0)
+					(length 5.08)
+					(name "3Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -12.7 -7.62 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 12.7 -7.62 180)
+					(length 5.08)
+					(name "4Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 12.7 -5.08 180)
+					(length 5.08)
+					(name "4A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 12.7 -2.54 180)
+					(length 5.08)
+					(name "5Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 12.7 0 180)
+					(length 5.08)
+					(name "5A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 12.7 2.54 180)
+					(length 5.08)
+					(name "6Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 12.7 5.08 180)
+					(length 5.08)
+					(name "6A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 12.7 7.62 180)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "Jumper:Jumper_2_Open"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at 0 2.794 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Jumper_2_Open"
+				(at 0 -2.286 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Jumper, 2-pole, open"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Jumper SPST"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Jumper_2_Open_0_0"
+				(circle
+					(center -2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Jumper_2_Open_0_1"
+				(arc
+					(start -1.524 1.27)
+					(mid 0 1.778)
+					(end 1.524 1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Jumper_2_Open_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:TestPoint"
 			(pin_numbers
 				(hide yes)
@@ -4218,7 +4702,7 @@
 		)
 		(uuid "745c4ea0-4ed6-51a2-a0b2-6c4e8f16c0ec")
 	)
-	(label "ROW_HIGH"
+	(label "RH_GPIO"
 		(at 81.28 156.21 180)
 		(effects
 			(font
@@ -4226,7 +4710,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a2e961a9-3535-50a8-b76e-03d923f139f0")
+		(uuid "1fa9c5a4-4e47-5bb5-9f36-2458c9935b6e")
 	)
 	(no_connect
 		(at 83.82 158.75)
@@ -4243,7 +4727,7 @@
 		)
 		(uuid "a24e519d-29b3-58f4-8151-1e30b6601e85")
 	)
-	(label "ROW_LOW"
+	(label "RL_GPIO"
 		(at 81.28 161.29 180)
 		(effects
 			(font
@@ -4251,7 +4735,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "d57d2109-c07e-5327-a3aa-2aac4eed10bb")
+		(uuid "d5d6ce28-45f8-5a48-a5c8-c22d3362fe81")
 	)
 	(no_connect
 		(at 83.82 163.83)
@@ -10181,6 +10665,2718 @@
 		)
 	)
 	(symbol
+		(lib_id "flipdot:74HC14")
+		(at 345.44 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c8bb3721-d14d-5c77-855d-55f86bc320c8")
+		(property "Reference" "U3"
+			(at 345.44 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "74HC14"
+			(at 345.44 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm_Socket"
+			(at 345.44 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc14.pdf"
+			(at 345.44 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Hex Schmitt-trigger inverter, pins as on the DIP"
+			(at 345.44 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Note" "In a DIP-14 socket; pull it and bridge JP1/JP2 to bypass the limiter"
+			(at 345.44 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a2954270-f7b8-551c-83fe-2339ec987a23")
+		)
+		(pin "2"
+			(uuid "3db31710-daa3-5947-8e69-cac82be2bcd1")
+		)
+		(pin "3"
+			(uuid "d83ea239-05b4-57c1-8e82-ecc19c9e20d9")
+		)
+		(pin "4"
+			(uuid "147813d9-88b2-5db4-a433-05f4b951247f")
+		)
+		(pin "5"
+			(uuid "45b1248d-ec9e-5436-a89a-1856b06c66c7")
+		)
+		(pin "6"
+			(uuid "0d79c615-12f1-5d3b-bb25-953c7ebf906b")
+		)
+		(pin "7"
+			(uuid "8fcf6307-2b54-5714-aa85-bf086a52b339")
+		)
+		(pin "8"
+			(uuid "8fc98997-ad4f-5375-a371-7743527adf89")
+		)
+		(pin "9"
+			(uuid "81bd1684-61cd-5e8b-9b34-adf2f9736ed8")
+		)
+		(pin "10"
+			(uuid "6d31b73d-07bc-5e74-adff-1fabf7c04a1a")
+		)
+		(pin "11"
+			(uuid "aff94ca4-47fd-528e-95b6-25848d4d9848")
+		)
+		(pin "12"
+			(uuid "fcb9cbbd-e557-5bee-b761-aafead0779af")
+		)
+		(pin "13"
+			(uuid "48b6bbc5-3418-5c45-8a50-e890314511d7")
+		)
+		(pin "14"
+			(uuid "c75c4a27-972c-5ae8-bf4d-48f277f2d766")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "U3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 332.74 144.78)
+			(xy 330.2 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "89413fe5-379f-5a42-ba36-4258a305e5c9")
+	)
+	(label "RH_MID"
+		(at 330.2 144.78 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d9bdf729-e4e9-56c6-9de4-2436ed9aba2e")
+	)
+	(wire
+		(pts
+			(xy 332.74 147.32)
+			(xy 330.2 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10de2f16-435a-5b45-b4fc-e9bfa7032ca2")
+	)
+	(label "ROW_HIGH"
+		(at 330.2 147.32 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f9b1ae85-c374-52e4-9669-37eb9fab4321")
+	)
+	(wire
+		(pts
+			(xy 332.74 149.86)
+			(xy 330.2 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cbe3f3a0-073e-5fb9-a363-6b6da152e307")
+	)
+	(label "RH_NODE"
+		(at 330.2 149.86 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "880eae09-4ba3-5b37-8762-ae392540974e")
+	)
+	(wire
+		(pts
+			(xy 332.74 152.4)
+			(xy 330.2 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "66b77425-f7c3-5621-b0cf-2c217d795c4a")
+	)
+	(label "RH_MID"
+		(at 330.2 152.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "51cc1421-41de-55a6-bd57-96346410891e")
+	)
+	(wire
+		(pts
+			(xy 332.74 154.94)
+			(xy 330.2 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf83921f-a060-55a8-9c1b-90deb916faed")
+	)
+	(label "RL_NODE"
+		(at 330.2 154.94 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6a5fbc36-3050-5680-89ea-88f8e665039f")
+	)
+	(wire
+		(pts
+			(xy 332.74 157.48)
+			(xy 330.2 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d62aabda-aae3-5f9b-9336-f0d0b9b09df4")
+	)
+	(label "RL_MID"
+		(at 330.2 157.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bddabe9e-6673-5f7a-bdf6-be310536310f")
+	)
+	(wire
+		(pts
+			(xy 332.74 160.02)
+			(xy 330.2 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ba07d61-7590-5b42-befe-6f4ca2837b2a")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 330.2 160.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6a9c7676-5827-5ca0-86da-3d80dc87cb3d")
+		(property "Reference" "#PWR36"
+			(at 330.2 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 330.2 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 330.2 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 330.2 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 330.2 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 330.2 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9db10191-9ff9-52ad-be59-226bb710f3f7")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "#PWR36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 358.14 160.02)
+			(xy 360.68 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3fafd4e-1962-5d3a-907a-ef734a4d6fbf")
+	)
+	(label "ROW_LOW"
+		(at 360.68 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dbab7cd9-fb5d-5d18-9aee-d5d1205ef357")
+	)
+	(wire
+		(pts
+			(xy 358.14 157.48)
+			(xy 360.68 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10d746be-a65f-5a51-ae18-2634cca97854")
+	)
+	(label "RL_MID"
+		(at 360.68 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "34d00e32-5c7f-5b00-9258-f4a5ba511f09")
+	)
+	(no_connect
+		(at 358.14 154.94)
+		(uuid "be0a621a-f641-5d81-8e43-ae927802ed5b")
+	)
+	(wire
+		(pts
+			(xy 358.14 152.4)
+			(xy 360.68 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "113c67b1-54b6-5369-9de2-c0ab80137709")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 360.68 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "afda9609-47fa-5d08-af38-67027e8b024b")
+		(property "Reference" "#PWR37"
+			(at 360.68 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 360.68 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 360.68 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 360.68 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 360.68 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 360.68 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "520e1986-e6c0-53f7-8a32-cf771c582063")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "#PWR37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 358.14 149.86)
+		(uuid "9d2521f5-6089-5d35-b942-3f1133efa320")
+	)
+	(wire
+		(pts
+			(xy 358.14 147.32)
+			(xy 360.68 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8de29b54-52a6-5914-961d-14b4337910d4")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 360.68 147.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "dbee3e36-db79-5e69-96fd-44bb8e76094c")
+		(property "Reference" "#PWR38"
+			(at 360.68 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 360.68 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 360.68 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 360.68 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 360.68 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 360.68 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c6170c12-b4ff-51b8-b83d-2b69e5cd20c6")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "#PWR38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 358.14 144.78)
+			(xy 360.68 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0ed92e85-1f47-57c4-b207-670ca47c14d2")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 360.68 144.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5053ca3b-786e-5796-a828-68a0063b69b2")
+		(property "Reference" "#PWR39"
+			(at 360.68 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 360.68 141.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 360.68 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 360.68 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 360.68 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 360.68 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "960cdb95-d743-5a89-a81d-a1a2cd609e90")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "#PWR39")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 370.84 114.3 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "de2f3294-e359-5ffe-8ad8-8c2a471f6313")
+		(property "Reference" "C8"
+			(at 371.47 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 371.47 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm"
+			(at 371.81 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 370.84 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 370.84 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 370.84 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 370.84 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a2db7e4c-40ff-50c3-9528-b307501041c0")
+		)
+		(pin "2"
+			(uuid "41749aaf-5433-5331-98c0-301ce02798a7")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "C8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 370.84 110.49)
+			(xy 370.84 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8dc0e9f-83a7-57cb-825b-2ea6781df9f6")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 370.84 107.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9f009a02-a538-53c5-a0ee-95b7f8844a9f")
+		(property "Reference" "#PWR40"
+			(at 370.84 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 370.84 104.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 370.84 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 370.84 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 370.84 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 370.84 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a046344b-811d-52fb-b33e-13b0784b18f9")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "#PWR40")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 370.84 118.11)
+			(xy 370.84 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0035d7aa-8720-5972-8744-1e5a3134219b")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 370.84 120.65 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7640e40c-dd83-5971-8861-952067f9e1ed")
+		(property "Reference" "#PWR41"
+			(at 370.84 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 370.84 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 370.84 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 370.84 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 370.84 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 370.84 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5d2b71a2-b2c6-5fb6-96bb-0e454af00999")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "#PWR41")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 299.72 114.3 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7f16df62-f778-5d93-9201-1b87e534827a")
+		(property "Reference" "R14"
+			(at 301.75 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "220"
+			(at 299.72 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 297.94 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 299.72 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 299.72 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 299.72 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "89ff0989-eeee-5a1e-80e1-c448458697f8")
+		)
+		(pin "2"
+			(uuid "d433e46d-5f5d-5c36-b598-424a6136e341")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 299.72 110.49)
+			(xy 299.72 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "861592f3-81d7-59d2-96e0-3284bd62eb80")
+	)
+	(label "RH_GPIO"
+		(at 299.72 107.95 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8c973103-44ab-5cc2-bce9-75980ddc3c5f")
+	)
+	(wire
+		(pts
+			(xy 299.72 118.11)
+			(xy 299.72 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e0675800-eeba-573f-9835-540b4f96c790")
+	)
+	(label "RH_AC"
+		(at 299.72 120.65 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "db9fd85c-ba5b-51b6-ab0e-6a13e947ecd5")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 314.96 114.3 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f2edb784-e9cd-506a-a23c-95415d1f7d6f")
+		(property "Reference" "C6"
+			(at 315.59 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF film"
+			(at 315.59 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"
+			(at 315.93 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 314.96 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 314.96 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 314.96 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Film (MKS2 or similar), 5 mm pitch: sets the cut-off with R12"
+			(at 314.96 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "50d026fb-11e3-5643-9857-2980f0b1e4db")
+		)
+		(pin "2"
+			(uuid "c469ccb4-9636-5a76-998b-37e4ac58fb68")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "C6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 314.96 110.49)
+			(xy 314.96 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b884a5c-b904-57e6-beb7-54e7613fd332")
+	)
+	(label "RH_AC"
+		(at 314.96 107.95 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "09ececc2-93b4-5b27-ba27-c70f31dacbd6")
+	)
+	(wire
+		(pts
+			(xy 314.96 118.11)
+			(xy 314.96 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47ad5435-29fe-5746-9069-84ce467b7bf4")
+	)
+	(label "RH_NODE"
+		(at 314.96 120.65 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5aebd7d0-ba8f-5675-b84a-45c1c020f68b")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 299.72 139.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b8e95547-0d25-5ebf-8176-55ada8e90680")
+		(property "Reference" "R12"
+			(at 301.75 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 299.72 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 297.94 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 299.72 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 299.72 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 299.72 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e93b7423-67a0-594a-8bd4-ff6bbc8b86e3")
+		)
+		(pin "2"
+			(uuid "74253430-fb88-59ca-a9b5-ae5fa33e5852")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 299.72 135.89)
+			(xy 299.72 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de07aa98-15c6-5567-a8f1-a112649e89c0")
+	)
+	(label "RH_NODE"
+		(at 299.72 133.35 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "00bdbaf5-ff7d-5da6-9c1b-5ee0febe2344")
+	)
+	(wire
+		(pts
+			(xy 299.72 143.51)
+			(xy 299.72 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f765edbe-c15e-5c0d-9270-d4dc2e635231")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 299.72 146.05 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b3f54d2c-d4b9-5d9f-a006-a0e65b31188c")
+		(property "Reference" "#PWR42"
+			(at 299.72 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 299.72 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 299.72 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 299.72 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 299.72 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eb82b72b-00f0-5c82-b425-e656069ae06a")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "#PWR42")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 314.96 139.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "75b2e92e-9df5-55fa-980c-43117f92d993")
+		(property "Reference" "D4"
+			(at 314.96 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BAT85"
+			(at 314.96 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+			(at 314.96 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Schottky diode"
+			(at 314.96 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "diode Schottky"
+			(at 314.96 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 314.96 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "489cf3f8-17a6-5ff7-8430-560ecf4f28f4")
+		)
+		(pin "2"
+			(uuid "aa15bc0a-a771-549e-bc8f-9ed9fb5f9ed4")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "D4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 311.15 139.7)
+			(xy 308.61 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f387d752-38bb-5419-8fe6-ddd7ca3d9f48")
+	)
+	(label "RH_NODE"
+		(at 308.61 139.7 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "10bf566d-552e-5fd1-b461-24a5f510998c")
+	)
+	(wire
+		(pts
+			(xy 318.77 139.7)
+			(xy 321.31 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f68b48cc-e6b8-52ed-a59d-891a0e5aa9fb")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 321.31 139.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e567afa7-2d16-5114-83ea-9fecc7ef7fb1")
+		(property "Reference" "#PWR43"
+			(at 321.31 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 321.31 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 321.31 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 321.31 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 321.31 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 321.31 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8e87450b-dd70-57ee-91a4-738332c91f9e")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "#PWR43")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 330.2 114.3 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cd70afe5-b158-5d17-93b0-b25d74176672")
+		(property "Reference" "C9"
+			(at 330.83 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7nF C0G"
+			(at 330.83 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm"
+			(at 331.17 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 330.2 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 330.2 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 330.2 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 330.2 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ae7668f2-6638-529a-8f00-7752fea2737e")
+		)
+		(pin "2"
+			(uuid "9b6be649-1cc9-50af-b9f3-a0032736a23c")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "C9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 330.2 110.49)
+			(xy 330.2 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b24fd0d-c59e-56aa-801b-4f27442cce93")
+	)
+	(label "RH_NODE"
+		(at 330.2 107.95 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "900176b0-db52-5c48-950b-6c40fade6887")
+	)
+	(wire
+		(pts
+			(xy 330.2 118.11)
+			(xy 330.2 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19e62c4b-8a52-56b8-bb57-76b0f118a77f")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 330.2 120.65 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "855c304f-dee8-54df-ac57-314f943a6535")
+		(property "Reference" "#PWR44"
+			(at 330.2 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 330.2 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 330.2 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 330.2 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 330.2 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 330.2 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "493b78ee-4308-5295-8692-12d10028e96b")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "#PWR44")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 299.72 165.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b74b33de-9065-52db-b5fd-c4b74904f7ae")
+		(property "Reference" "R15"
+			(at 301.75 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "220"
+			(at 299.72 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 297.94 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 299.72 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 299.72 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 299.72 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "deec12c7-51b3-5e3e-ab85-10f0e2c23add")
+		)
+		(pin "2"
+			(uuid "70e4d801-8c62-53c0-916d-4ffb6bf209a0")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "R15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 299.72 161.29)
+			(xy 299.72 158.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1fb6183-ccac-5a5a-bc9e-ea39b8197298")
+	)
+	(label "RL_GPIO"
+		(at 299.72 158.75 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f9b1dcda-4793-55c6-8807-08a101001c66")
+	)
+	(wire
+		(pts
+			(xy 299.72 168.91)
+			(xy 299.72 171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae297683-2b9f-5b5c-9a4f-18c56308b0e8")
+	)
+	(label "RL_AC"
+		(at 299.72 171.45 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6b031b6a-0b76-5dd0-9582-fee2af3d68b9")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 314.96 165.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "50c395df-f2de-59f7-a8cf-ba976eb7bb6c")
+		(property "Reference" "C7"
+			(at 315.59 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF film"
+			(at 315.59 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"
+			(at 315.93 168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 314.96 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 314.96 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 314.96 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Film (MKS2 or similar), 5 mm pitch: sets the cut-off with R13"
+			(at 314.96 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b05c875c-0c03-57e3-9ae3-b8ae0da6fd18")
+		)
+		(pin "2"
+			(uuid "280e3bdf-1978-51c5-94f7-2df185ca4ffb")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "C7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 314.96 161.29)
+			(xy 314.96 158.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1d7deb0-941f-5472-a2d6-3a7d6e751515")
+	)
+	(label "RL_AC"
+		(at 314.96 158.75 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "19736fee-9695-5546-884e-de639e520679")
+	)
+	(wire
+		(pts
+			(xy 314.96 168.91)
+			(xy 314.96 171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3aae6c76-175e-5eee-bdf5-9fa11f90245b")
+	)
+	(label "RL_NODE"
+		(at 314.96 171.45 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "45337332-1e6c-52cd-b4e2-7312a1a7e222")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 299.72 190.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "90e4b930-df23-5307-a831-80fc589d1ef5")
+		(property "Reference" "R13"
+			(at 301.75 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 299.72 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 297.94 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 299.72 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 299.72 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 299.72 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e1ef0e95-2cb1-55b9-9dcd-41ef8e64ebcc")
+		)
+		(pin "2"
+			(uuid "f3855374-e9a5-5a25-b3ec-8cda808788f1")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 299.72 186.69)
+			(xy 299.72 184.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "efe4b64d-fbec-5a28-8393-28ab52812a1a")
+	)
+	(label "RL_NODE"
+		(at 299.72 184.15 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "55df06fc-89b4-5e56-94b1-599932ae9c5f")
+	)
+	(wire
+		(pts
+			(xy 299.72 194.31)
+			(xy 299.72 196.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca7e926a-2a34-5786-9a4f-527ae5bf363d")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 299.72 196.85 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8aaa2111-588f-5a61-9d50-7660aa835aa3")
+		(property "Reference" "#PWR45"
+			(at 299.72 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 299.72 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 299.72 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 299.72 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 299.72 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8b6e0117-f28d-5271-8929-94004fb25e20")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "#PWR45")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 314.96 190.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0c8a1021-53ca-5124-af9b-d4d48948bff7")
+		(property "Reference" "D5"
+			(at 314.96 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BAT85"
+			(at 314.96 193.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+			(at 314.96 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Schottky diode"
+			(at 314.96 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "diode Schottky"
+			(at 314.96 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 314.96 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c79f3f1d-dae4-5eb1-8a5e-f8723ae541cc")
+		)
+		(pin "2"
+			(uuid "0aa56d0d-e66c-50ce-a465-466c1d416430")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "D5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 311.15 190.5)
+			(xy 308.61 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8e3c9601-48ab-56f5-b598-43143b2e6f39")
+	)
+	(label "RL_NODE"
+		(at 308.61 190.5 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0256891d-1ed6-535b-993c-e1de54d27076")
+	)
+	(wire
+		(pts
+			(xy 318.77 190.5)
+			(xy 321.31 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "752907a3-26d0-5d06-afae-3fe98d82a035")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 321.31 190.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "28d23e2f-71fe-5663-bef9-f3cf8ab4d616")
+		(property "Reference" "#PWR46"
+			(at 321.31 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 321.31 194.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 321.31 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 321.31 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 321.31 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 321.31 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c7be687d-88de-5db9-855f-a2a3dba79a5a")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "#PWR46")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 330.2 190.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7e862f0d-7bf7-5aeb-84cf-d1212d98bcb8")
+		(property "Reference" "C10"
+			(at 330.83 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7nF C0G"
+			(at 330.83 193.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm"
+			(at 331.17 194.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 330.2 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 330.2 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 330.2 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 330.2 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8629f760-0977-57eb-a223-a5e24b326066")
+		)
+		(pin "2"
+			(uuid "56ed55cc-7d24-5c97-8b93-60e251998c51")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 330.2 186.69)
+			(xy 330.2 184.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3ac9612-4b5a-5a44-916e-21ee7137ea9b")
+	)
+	(label "RL_NODE"
+		(at 330.2 184.15 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c69ecc67-b9d0-5ada-a0ed-15c4aa4fe935")
+	)
+	(wire
+		(pts
+			(xy 330.2 194.31)
+			(xy 330.2 196.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72cfd9b9-6a36-5afc-92b1-338d69b55b3d")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 330.2 196.85 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8dcbf7bd-2fee-5870-a998-48da0a6c5adc")
+		(property "Reference" "#PWR47"
+			(at 330.2 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 330.2 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 330.2 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 330.2 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 330.2 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 330.2 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "86b137a8-f802-535f-a9a0-48ebaca66373")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "#PWR47")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:Jumper_2_Open")
+		(at 370.84 177.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9d9b1f6c-e59b-5a75-b1d5-df7152fbf82e")
+		(property "Reference" "JP1"
+			(at 370.84 175.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Bypass ROW-HIGH"
+			(at 370.84 180.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+			(at 370.84 177.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 370.84 177.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Jumper, 2-pole, open"
+			(at 370.84 177.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "Jumper SPST"
+			(at 370.84 177.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*"
+			(at 370.84 177.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Leave open. Wire link only with U3 removed from its socket"
+			(at 370.84 177.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "512564b1-4e7a-5956-85f6-a4517686aaf5")
+		)
+		(pin "2"
+			(uuid "c8fd85d0-20f7-5e19-a3db-2d57af839f7d")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "JP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 365.76 177.8)
+			(xy 363.22 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "87144ce2-d028-5f8c-a112-6922a78be5ac")
+	)
+	(label "RH_GPIO"
+		(at 363.22 177.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fa229014-60e2-5c99-9fa6-71b791c264e6")
+	)
+	(wire
+		(pts
+			(xy 375.92 177.8)
+			(xy 378.46 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec7692d1-0554-585f-bb17-e9e27e8ffff5")
+	)
+	(label "ROW_HIGH"
+		(at 378.46 177.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "45ac6296-55ed-50cd-a5d3-7e5dae893ed0")
+	)
+	(symbol
+		(lib_id "Jumper:Jumper_2_Open")
+		(at 370.84 190.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f3ff9478-ba59-5334-a98c-de3c0d5fcd88")
+		(property "Reference" "JP2"
+			(at 370.84 187.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Bypass ROW-LOW"
+			(at 370.84 192.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+			(at 370.84 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 370.84 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Jumper, 2-pole, open"
+			(at 370.84 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "Jumper SPST"
+			(at 370.84 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*"
+			(at 370.84 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Leave open. Wire link only with U3 removed from its socket"
+			(at 370.84 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "af6bfac0-2259-562b-b92b-6b27c770580e")
+		)
+		(pin "2"
+			(uuid "e0e9cea5-607a-5f52-bbd7-f9e72282a902")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "JP2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 365.76 190.5)
+			(xy 363.22 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4ee42d8e-1a86-570e-b0e4-1aea70585543")
+	)
+	(label "RL_GPIO"
+		(at 363.22 190.5 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5390e4bc-0cb6-5153-b54f-d2acfa02ba0e")
+	)
+	(wire
+		(pts
+			(xy 375.92 190.5)
+			(xy 378.46 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c78880ed-3d44-542b-97b5-d8a42a689488")
+	)
+	(label "ROW_LOW"
+		(at 378.46 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d8b49dcf-8ad5-5fbc-98a6-30ca7da612ba")
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 213.36 238.76 0)
 		(unit 1)
@@ -10205,7 +13401,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 211.58 238.76 0)
 			(effects
 				(font
@@ -10300,8 +13496,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "6a9c7676-5827-5ca0-86da-3d80dc87cb3d")
-		(property "Reference" "#PWR36"
+		(uuid "d196f305-ec3f-5323-ae29-cfada6e29620")
+		(property "Reference" "#PWR48"
 			(at 213.36 251.46 0)
 			(effects
 				(font
@@ -10350,12 +13546,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9db10191-9ff9-52ad-be59-226bb710f3f7")
+			(uuid "e79f9add-ecac-5d86-916c-c4dea059fafd")
 		)
 		(instances
 			(project "flipdot_carrier"
 				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
-					(reference "#PWR36")
+					(reference "#PWR48")
 					(unit 1)
 				)
 			)
@@ -10386,7 +13582,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 231.9 238.76 0)
 			(effects
 				(font
@@ -10481,8 +13677,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "afda9609-47fa-5d08-af38-67027e8b024b")
-		(property "Reference" "#PWR37"
+		(uuid "2e9f00f4-ae90-5a08-8a3e-1891c12b7da1")
+		(property "Reference" "#PWR49"
 			(at 233.68 251.46 0)
 			(effects
 				(font
@@ -10531,12 +13727,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "520e1986-e6c0-53f7-8a32-cf771c582063")
+			(uuid "0e0be16c-2e87-5f60-8745-964216e53f2c")
 		)
 		(instances
 			(project "flipdot_carrier"
 				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
-					(reference "#PWR37")
+					(reference "#PWR49")
 					(unit 1)
 				)
 			)
@@ -11226,8 +14422,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "dbee3e36-db79-5e69-96fd-44bb8e76094c")
-		(property "Reference" "#PWR38"
+		(uuid "7e4aff12-1c60-5376-9bc9-ce9d9017866a")
+		(property "Reference" "#PWR50"
 			(at 142.24 283.21 0)
 			(effects
 				(font
@@ -11276,12 +14472,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c6170c12-b4ff-51b8-b83d-2b69e5cd20c6")
+			(uuid "6991b4a4-8b3a-5908-b5d7-f22cbd57678f")
 		)
 		(instances
 			(project "flipdot_carrier"
 				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
-					(reference "#PWR38")
+					(reference "#PWR50")
 					(unit 1)
 				)
 			)
@@ -11383,8 +14579,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "5053ca3b-786e-5796-a828-68a0063b69b2")
-		(property "Reference" "#PWR39"
+		(uuid "d0b20906-8e82-558e-ac09-1d25e3b26cf6")
+		(property "Reference" "#PWR51"
 			(at 157.48 285.75 0)
 			(effects
 				(font
@@ -11433,12 +14629,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "960cdb95-d743-5a89-a81d-a1a2cd609e90")
+			(uuid "2e133586-d97f-541b-b381-a9108fbe1512")
 		)
 		(instances
 			(project "flipdot_carrier"
 				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
-					(reference "#PWR39")
+					(reference "#PWR51")
 					(unit 1)
 				)
 			)
@@ -11540,8 +14736,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9f009a02-a538-53c5-a0ee-95b7f8844a9f")
-		(property "Reference" "#PWR40"
+		(uuid "31bccd58-01e8-5826-96ad-7b80d5d6a387")
+		(property "Reference" "#PWR52"
 			(at 172.72 283.21 0)
 			(effects
 				(font
@@ -11590,12 +14786,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a046344b-811d-52fb-b33e-13b0784b18f9")
+			(uuid "552accc0-f26b-526b-9348-65f6430dfca9")
 		)
 		(instances
 			(project "flipdot_carrier"
 				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
-					(reference "#PWR40")
+					(reference "#PWR52")
 					(unit 1)
 				)
 			)
@@ -11697,8 +14893,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7640e40c-dd83-5971-8861-952067f9e1ed")
-		(property "Reference" "#PWR41"
+		(uuid "3a244f33-91e4-50bd-878e-f15f3c0c1690")
+		(property "Reference" "#PWR53"
 			(at 187.96 283.21 0)
 			(effects
 				(font
@@ -11747,12 +14943,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5d2b71a2-b2c6-5fb6-96bb-0e454af00999")
+			(uuid "83414cba-8222-5fd1-8b9d-5177677f4cec")
 		)
 		(instances
 			(project "flipdot_carrier"
 				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
-					(reference "#PWR41")
+					(reference "#PWR53")
 					(unit 1)
 				)
 			)
@@ -11952,8 +15148,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b3f54d2c-d4b9-5d9f-a006-a0e65b31188c")
-		(property "Reference" "#PWR42"
+		(uuid "ad6e8a74-a14e-5864-9ec1-ce966562ae69")
+		(property "Reference" "#PWR54"
 			(at 218.44 285.75 0)
 			(effects
 				(font
@@ -12002,12 +15198,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "eb82b72b-00f0-5c82-b425-e656069ae06a")
+			(uuid "c547846a-db13-58dc-a790-516854b9ad87")
 		)
 		(instances
 			(project "flipdot_carrier"
 				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
-					(reference "#PWR42")
+					(reference "#PWR54")
 					(unit 1)
 				)
 			)
@@ -12109,8 +15305,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e567afa7-2d16-5114-83ea-9fecc7ef7fb1")
-		(property "Reference" "#PWR43"
+		(uuid "4afe14e9-0e16-5d3b-bf4a-584de7acdf37")
+		(property "Reference" "#PWR55"
 			(at 233.68 283.21 0)
 			(effects
 				(font
@@ -12159,12 +15355,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8e87450b-dd70-57ee-91a4-738332c91f9e")
+			(uuid "11b1174a-78e4-59fa-a5fc-ba9dbe6837a4")
 		)
 		(instances
 			(project "flipdot_carrier"
 				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
-					(reference "#PWR43")
+					(reference "#PWR55")
 					(unit 1)
 				)
 			)
@@ -12365,6 +15561,555 @@
 			(justify right bottom)
 		)
 		(uuid "e11a2784-3370-5e92-b9a7-c44bb265e033")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 279.4 276.86 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cd0039d7-d3e5-5f05-b9ad-fabe0a1db228")
+		(property "Reference" "TP16"
+			(at 279.4 270 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "G-HI"
+			(at 279.4 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 284.48 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 279.4 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 279.4 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 279.4 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2fd23b9f-c67c-5f9a-849b-02544c88e2a6")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "TP16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 279.4 276.86)
+			(xy 279.4 279.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7de84dd-6be3-5e8f-8be9-1c9de510ace5")
+	)
+	(label "RH_GPIO"
+		(at 279.4 279.4 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f02bc115-aa12-51c9-98ea-461821f287cb")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 294.64 276.86 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2a3713db-2c73-5dd3-b158-af59a874183a")
+		(property "Reference" "TP17"
+			(at 294.64 270 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "G-LO"
+			(at 294.64 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 299.72 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 294.64 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 294.64 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 294.64 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "01846fda-5872-574b-977d-b1ac47d9fb6b")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "TP17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 294.64 276.86)
+			(xy 294.64 279.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62e1858b-0a71-577e-be03-bbec41217820")
+	)
+	(label "RL_GPIO"
+		(at 294.64 279.4 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6c00f8e8-53a8-5351-ac9d-95235eb1f130")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 309.88 276.86 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1775d396-fa26-53f6-9dd1-0c36e076119a")
+		(property "Reference" "TP18"
+			(at 309.88 270 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "N-HI"
+			(at 309.88 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 314.96 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 309.88 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 309.88 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 309.88 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2c7478c9-c332-59fa-9b81-403f2c726600")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "TP18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 309.88 276.86)
+			(xy 309.88 279.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b1f2ddf5-1180-566a-9c14-c895a1342e02")
+	)
+	(label "RH_NODE"
+		(at 309.88 279.4 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "505bd6d6-ac08-5da6-aa19-1fe5f81757c9")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 325.12 276.86 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ff0774f3-4f5a-5ac9-aa20-a1bba242e147")
+		(property "Reference" "TP19"
+			(at 325.12 270 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "N-LO"
+			(at 325.12 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 330.2 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 330.2 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 325.12 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 325.12 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 325.12 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "97d2d5d4-6a3a-559b-a537-6ae826e847be")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "TP19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 325.12 276.86)
+			(xy 325.12 279.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f28e2654-9c42-55ae-b6ad-27df60d27fdf")
+	)
+	(label "RL_NODE"
+		(at 325.12 279.4 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f028d96c-ccee-5cb9-ab91-2ed3153413bb")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 340.36 276.86 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2c1764b9-21ae-58c1-9002-1f6fec9b971d")
+		(property "Reference" "TP20"
+			(at 340.36 270 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 340.36 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 345.44 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 345.44 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 340.36 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 340.36 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 340.36 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4e846aea-40ed-55ac-b839-d9c128b7f0e5")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "TP20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 340.36 276.86)
+			(xy 340.36 279.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e1ac28a-f78b-58c6-8a68-18ca1dda9284")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 340.36 279.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "180c51b7-538e-532c-91d2-c7fd8c7ee0ab")
+		(property "Reference" "#PWR56"
+			(at 340.36 285.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 340.36 283.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 340.36 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 340.36 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 340.36 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 340.36 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dd2b2d2a-ad4f-55c9-b9c8-c3aabadd690a")
+		)
+		(instances
+			(project "flipdot_carrier"
+				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
+					(reference "#PWR56")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
@@ -12670,8 +16415,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ff71320b-95c5-59d9-a570-83c40171a690")
-		(property "Reference" "#FLG44"
+		(uuid "3671bf9c-3eb8-5335-8411-8774172531b5")
+		(property "Reference" "#FLG57"
 			(at 30.48 84.45 0)
 			(effects
 				(font
@@ -12720,12 +16465,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2199eeb2-258f-59ae-bcd8-1cf518e8fefe")
+			(uuid "fb4b226d-fc60-584d-adf2-233274ce3ce1")
 		)
 		(instances
 			(project "flipdot_carrier"
 				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
-					(reference "#FLG44")
+					(reference "#FLG57")
 					(unit 1)
 				)
 			)
@@ -12739,8 +16484,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8aaa2111-588f-5a61-9d50-7660aa835aa3")
-		(property "Reference" "#PWR45"
+		(uuid "e6cfb849-25c1-5ef9-bd8c-9f9f21565fe4")
+		(property "Reference" "#PWR58"
 			(at 30.48 92.71 0)
 			(effects
 				(font
@@ -12789,12 +16534,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8b6e0117-f28d-5271-8929-94004fb25e20")
+			(uuid "f5ae7381-5c82-5e69-9b51-956aa0f72c62")
 		)
 		(instances
 			(project "flipdot_carrier"
 				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
-					(reference "#PWR45")
+					(reference "#PWR58")
 					(unit 1)
 				)
 			)
@@ -12808,8 +16553,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e9e4bed8-bb1b-55ef-8ab2-40aef610af08")
-		(property "Reference" "#FLG46"
+		(uuid "f48b5af9-5b93-5c9f-8a41-cc7840e8e351")
+		(property "Reference" "#FLG59"
 			(at 45.72 84.45 0)
 			(effects
 				(font
@@ -12858,12 +16603,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9b3f2f3f-cba8-59a4-810b-25e497d538dc")
+			(uuid "876f5c94-4e99-599f-a6ce-0d28d3fd06eb")
 		)
 		(instances
 			(project "flipdot_carrier"
 				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
-					(reference "#FLG46")
+					(reference "#FLG59")
 					(unit 1)
 				)
 			)
@@ -12877,8 +16622,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8dcbf7bd-2fee-5870-a998-48da0a6c5adc")
-		(property "Reference" "#PWR47"
+		(uuid "ea99e9a6-446d-5180-9897-aa9d11c3d015")
+		(property "Reference" "#PWR60"
 			(at 45.72 90.17 0)
 			(effects
 				(font
@@ -12927,12 +16672,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "86b137a8-f802-535f-a9a0-48ebaca66373")
+			(uuid "1fb3074a-8268-579b-8e35-0556be598339")
 		)
 		(instances
 			(project "flipdot_carrier"
 				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
-					(reference "#PWR47")
+					(reference "#PWR60")
 					(unit 1)
 				)
 			)
@@ -12946,8 +16691,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1ca6b9a2-fe14-5deb-9ce9-c1f20fca3c9c")
-		(property "Reference" "#FLG48"
+		(uuid "165b31ed-bf38-5bbd-b081-3b52007ae30f")
+		(property "Reference" "#FLG61"
 			(at 60.96 84.45 0)
 			(effects
 				(font
@@ -12996,12 +16741,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bf014401-ad41-5a24-b256-f554342415d0")
+			(uuid "1fb455ce-c93f-5978-9a2b-2b7e9086516f")
 		)
 		(instances
 			(project "flipdot_carrier"
 				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
-					(reference "#FLG48")
+					(reference "#FLG61")
 					(unit 1)
 				)
 			)
@@ -13015,8 +16760,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2e9f00f4-ae90-5a08-8a3e-1891c12b7da1")
-		(property "Reference" "#PWR49"
+		(uuid "f7b7b43b-48e4-5b67-9ba9-57d90e4ea9a1")
+		(property "Reference" "#PWR62"
 			(at 60.96 90.17 0)
 			(effects
 				(font
@@ -13065,12 +16810,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0e0be16c-2e87-5f60-8745-964216e53f2c")
+			(uuid "bac7d6ae-d8ec-58e8-a16b-00e437aae555")
 		)
 		(instances
 			(project "flipdot_carrier"
 				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
-					(reference "#PWR49")
+					(reference "#PWR62")
 					(unit 1)
 				)
 			)
@@ -13084,8 +16829,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2618e1c7-7d72-58ae-80e9-fb10484016d3")
-		(property "Reference" "#FLG50"
+		(uuid "295a13eb-2017-5e15-8269-b66790d05616")
+		(property "Reference" "#FLG63"
 			(at 76.2 84.45 0)
 			(effects
 				(font
@@ -13134,12 +16879,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a14222de-4401-5f23-af49-cde6fc1b68bf")
+			(uuid "7c71ac87-73d4-5596-ab1a-5d86c6f6ca0f")
 		)
 		(instances
 			(project "flipdot_carrier"
 				(path "/2f90ea78-ed23-53a4-973a-4d4032529e21"
-					(reference "#FLG50")
+					(reference "#FLG63")
 					(unit 1)
 				)
 			)
@@ -13198,6 +16943,17 @@
 			(justify left bottom)
 		)
 		(uuid "6aede1ca-4986-5d2e-bc10-f1e8f55de565")
+	)
+	(text "Strobe pulse limiter: a stuck ROW-HIGH or ROW-LOW is cut off after 0.5-0.9 ms\n(100 nF x 10k), normal 260 us pulses pass unchanged. Keep strobe pulses under 0.45 ms.\nBoard: the node parts (R12/R13, D4/D5, C9/C10) ground next to U3 pin 7.\nBypass: pull U3 from its socket and fit wire links in JP1 and JP2."
+		(exclude_from_sim no)
+		(at 292.1 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5befdb45-c4fb-5338-b467-8824792ed9f8")
 	)
 	(text "Ribbon pins 6 and 7 are crossed on the panel (6 = ROW2, 7 = ROW1).\nRibbon A feeds COL-SEL0-3, ribbon B COL-SEL4-7; everything else is shared."
 		(exclude_from_sim no)

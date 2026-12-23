@@ -96,6 +96,37 @@ def pico_symbol():
             ["symbol", q("ESP32-S3-Pico_1_1")] + pins]
 
 
+def hc14_symbol():
+    """74HC14 as one 14-pin box laid out like the DIP (KiCad's own is multi-unit)."""
+    names = {1: "1A", 2: "1Y", 3: "2A", 4: "2Y", 5: "3A", 6: "3Y", 7: "GND",
+             8: "4Y", 9: "4A", 10: "5Y", 11: "5A", 12: "6Y", 13: "6A", 14: "VCC"}
+    pins = []
+    for n in range(1, 15):
+        kind = ("power_in" if n in (7, 14) else
+                "input" if names[n].endswith("A") else "output")
+        if n <= 7:
+            at = ["at", -12.7, round(7.62 - (n - 1) * 2.54, 2), 0]
+        else:
+            at = ["at", 12.7, round(7.62 - (14 - n) * 2.54, 2), 180]
+        pins.append(["pin", kind, "line", at, ["length", 5.08],
+                     ["name", q(names[n]), font()], ["number", q(str(n)), font()]])
+    return ["symbol", q("74HC14"),
+            ["pin_names", ["offset", 1.016]],
+            ["exclude_from_sim", "no"], ["in_bom", "yes"], ["on_board", "yes"],
+            ["property", q("Reference"), q("U"), ["at", 0, 12.7, 0], font()],
+            ["property", q("Value"), q("74HC14"), ["at", 0, -12.7, 0], font()],
+            ["property", q("Footprint"), q("Package_DIP:DIP-14_W7.62mm_Socket"),
+             ["at", 0, -15.24, 0], font(True)],
+            ["property", q("Datasheet"), q("https://www.ti.com/lit/ds/symlink/sn74hc14.pdf"),
+             ["at", 0, -17.78, 0], font(True)],
+            ["property", q("Description"), q("Hex Schmitt-trigger inverter, pins as on the DIP"),
+             ["at", 0, -20.32, 0], font(True)],
+            ["symbol", q("74HC14_0_1"),
+             ["rectangle", ["start", -7.62, 10.16], ["end", 7.62, -10.16],
+              ["stroke", ["width", 0.254], ["type", "default"]], ["fill", ["type", "background"]]]],
+            ["symbol", q("74HC14_1_1")] + pins]
+
+
 def plus20_symbol():
     node = flatten("power", "+24V")
     node[1] = QStr("+20V")
@@ -114,7 +145,7 @@ def plus20_symbol():
     return node
 
 
-PROJECT_SYMBOLS = {"ESP32-S3-Pico": pico_symbol(), "+20V": plus20_symbol()}
+PROJECT_SYMBOLS = {"ESP32-S3-Pico": pico_symbol(), "74HC14": hc14_symbol(), "+20V": plus20_symbol()}
 
 
 def get_symbol(lib_id):
@@ -270,6 +301,11 @@ def main():
     sh.text("Test points: Keystone 5000-series miniature loops.", 50.8, 266.7)
     sh.text("10k pull-downs: hold every COL-SEL line and both strobes low while the ESP32 boots.",
             50.8, 226.06)
+    sh.text("Strobe pulse limiter: a stuck ROW-HIGH or ROW-LOW is cut off after 0.5-0.9 ms\n"
+            "(100 nF x 10k), normal 260 us pulses pass unchanged. Keep strobe pulses under 0.45 ms.\n"
+            "Board: the node parts (R12/R13, D4/D5, C9/C10) ground next to U3 pin 7.\n"
+            "Bypass: pull U3 from its socket and fit wire links in JP1 and JP2.",
+            292.1, 96.52)
     sh.text("Ribbon pins 6 and 7 are crossed on the panel (6 = ROW2, 7 = ROW1).\n"
             "Ribbon A feeds COL-SEL0-3, ribbon B COL-SEL4-7; everything else is shared.",
             198.12, 66.04)
