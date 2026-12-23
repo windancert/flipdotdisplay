@@ -86,7 +86,7 @@ PARTS = [
     # Current sense for the coils: 0.1 ohm behind C1, so it carries the coil pulses
     # themselves. Scope across the I+ and I- test points: 100 mV is 1 A.
     ("R11", "Device:R", "0.1R 10%", "Resistor_THT:R_Axial_DIN0614_L14.3mm_D5.7mm_P20.32mm_Horizontal",
-     {1: "+20V", 2: "COIL_20V"}, (101.6, 76.2), (71.12, 49.0, 0),
+     {1: "+20V", 2: "COIL_20V"}, (101.6, 76.2), (80.01, 45.72, 90),
      {"Note": "Vitrohm BW235, 0.1 ohm 10%, 2 W wirewound (Reichelt 2W DRAHT 0,1); "
               "a wire link if no current sense is wanted"}),
     ("C4", "Device:C", "100nF", "Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm",
@@ -172,12 +172,12 @@ TESTPOINTS = [
     ("+3V3", "3V3", 63.5, 6.35), ("GND", "GND", 68.58, 6.35),
     ("+20V", "20V", 102.87, 62.23), ("+5V", "5V", 102.87, 69.85),
     ("VSYS", "VSYS", 102.87, 73.66), ("GND", "GND", 102.87, 77.47),
-    ("+20V", "I+", 71.12, 43.94), ("COIL_20V", "I-", 88.9, 43.94),
+    ("+20V", "I+", 85.09, 45.72), ("COIL_20V", "I-", 85.09, 25.4),
     ("VIN_BUCK", "VIN", 102.87, 66.04),
-    # Strobe limiter: GPIO side (G-), node (N-), and a ground right below U3 pin 7.
+    # Strobe limiter: GPIO side (G-), node (N-) and a ground, in a column on the left edge.
     ("RH_GPIO", "G-HI", 6.35, 53.34), ("RL_GPIO", "G-LO", 6.35, 57.15),
     ("RH_NODE", "N-HI", 6.35, 60.96), ("RL_NODE", "N-LO", 6.35, 64.77),
-    ("GND", "GND", 21.59, 81.28),
+    ("GND", "GND", 6.35, 68.58),
 ]
 # Loop colour per label, as ordered: Keystone 5117 blue for the strobes, 5116 green for
 # the other signals, 5004 yellow 3.3 V, 5003 orange 5 V side, 5001 black, 5000 red 20 V side.

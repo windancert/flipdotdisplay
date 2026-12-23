@@ -379,8 +379,9 @@ NOT YET VERIFIED - do not assume:
   bypass links JP1/JP2 from GPIO to ribbon (fit only with U3 pulled), gates chosen so
   both node inputs (pins 3, 5) sit next to GND pin 7, with the 4.7 nF caps at the pins;
   the node's 10k and BAT85 stand next to ribbon B, ~15-25 mm away (untested that way).
-  Test points G-HI/G-LO (GPIO side), N-HI/N-LO (nodes) and a GND below U3. Strobe
-  pulses must stay under ~0.45 ms. ROW-LOW with the fix not retested. Details in `hardware/carrier/README.md`.
+  Test points G-HI/G-LO (GPIO side), N-HI/N-LO (nodes) and GND in a column on the left
+  edge. Strobe pulses must stay under ~0.45 ms. ROW-LOW with the fix not retested.
+  Details in `hardware/carrier/README.md`.
 - Coil supply chains through the ribbons (fine at 0.62 A peak on 28 AWG).
 - Star ground: coil return and logic return join at one point near the power input.
 

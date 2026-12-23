@@ -88,9 +88,8 @@ Labelled loops for a meter probe or a scope clip:
 | top edge, left of the USB plug | R-HI, R-LO (the two strobes, ribbon side of the limiter), ROW4, COL4 (top address bits), SEL0, SEL4 (first panel on each ribbon) |
 | top edge, right of the USB plug | 3V3, GND |
 | power corner, bottom right | 20V, VIN, 5V, VSYS, GND, top to bottom in the order the power flows |
-| above R11, which sits above D1 | I+, I- (coil current) |
-| left edge, below ribbon B | G-HI, G-LO (limiter input, the GPIOs), N-HI, N-LO (limiter nodes, U3 pins 3 and 5) |
-| bottom edge, below U3 | GND, next to U3 pin 7: the ground clip for limiter measurements |
+| right of R11, which stands upright above the power stage | I+ (bottom), I- (top): coil current |
+| left edge, below ribbon B | G-HI, G-LO (limiter input, the GPIOs), N-HI, N-LO (limiter nodes, U3 pins 3 and 5), GND (the ground clip for limiter measurements) |
 
 VIN is the buck's input, behind D2. If 5V reads 0 V with 20V present, VIN tells the
 cases apart: about 0 V means D2 is in backwards or not connected; about 19.5 V means the
@@ -100,7 +99,7 @@ The strobes are the ones to watch on a scope: each pulse should be about 260 us,
 more than the firmware's 400 us ceiling. G-HI against R-HI (or G-LO against R-LO) shows
 the limiter: the same pulse, about 1 us later on the ribbon side. A stuck strobe stays
 high on G- but drops on R- after 0.5-0.9 ms, while N- shows the node decaying. Clip the
-probe grounds on the GND loop below U3: on the breadboard a far ground lead turned
+probe grounds on the GND loop in that column: on the breadboard a far ground lead turned
 ground bounce into a misleading picture. A probe on N-HI/N-LO adds ~15 pF, nothing
 next to the 4.7 nF there.
 
@@ -110,9 +109,9 @@ clips on GND, both channels AC-coupled at about 20 mV/div, and show CH1 - CH2: 1
 1 A, so a 0.74 A pulse reads about 74 mV. Trigger on R-HI or R-LO with a third channel.
 R11 takes about 0.6 % off the coil current (0.1 ohm against the coil's 16 ohm).
 
-I+ is tapped straight off R11's pad. Ribbon A's current also leaves R11 straight from its
-pad, but ribbon B's runs past the I- test point first, through about 4.5 mm of track, so
-pulses on the top row (ribbon B) read about 3 % high.
+I+ is tapped straight off R11's pad. Ribbon B's current also leaves R11 straight from its
+pad, but ribbon A's runs past the I- test point first, through about 5 mm of track, so
+pulses on the bottom row (ribbon A) read about 3 % high.
 
 R11 is only good to 10 %, so measure its real value once, before the S3 Pico goes in and
 with no ribbons connected: set the bench supply to about 1 V with a 0.5 A current limit,
