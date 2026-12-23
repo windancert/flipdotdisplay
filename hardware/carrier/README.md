@@ -123,13 +123,41 @@ The idle strobe stays below 0.31 V meanwhile (probe crosstalk at the other chann
 edges). The cut-off falls inside the predicted 0.5-1.8 ms, the earliest run right at
 the lower bound.
 
-**Open problem:** while the node ramps through the threshold, the output can oscillate
-at full swing, about 30 MHz, before it settles low: 32 us once on ROW-HIGH (clean on
-another run), 372 us on ROW-LOW, and over 3 ms with 100 uF added across pins 14/7, so
-supply bounce is not the cause. Likely (not verified): the output couples back into
-the high-impedance node. Fix to test next: 4.7 nF ceramic from each node to GND
-(C0G on the board), which takes about 5 % off the pulse step and barely changes the
-timing. Decide whether the limiter goes on rev A after that test.
+**Problem found 2026-12-05:** while the node ramps through the threshold, the output
+can oscillate at full swing, about 30 MHz, before it settles low: 32 us once on
+ROW-HIGH (clean on another run), 372 us on ROW-LOW, and over 3 ms with 100 uF added
+across pins 14/7.
+
+**Breadboard rebuild, 2026-12-23** (ROW-HIGH only; stuck input from a hand-plugged
+3.3 V jumper, CH1 on the input, CH2 on pin 4):
+
+- Real strobes: the input tapped off GPIO38 on the running 4 x 2 display, output to the
+  scope only. The 260 us yellow-flip pulses pass unchanged: 260.0 us in and out, delay
+  under one sample (0.16 us), 3.29 V in, 3.30 V out, no extra edges.
+- Without node cap: cut-off at 0.92 ms, then the output hangs at ~1.5 V, oscillating at
+  ~15 MHz between 0.9 and 2.1 V, still going 120 ms later. Jumper contact bounce can
+  start it at once (18 us in one run).
+- 4.7 nF from the node to the GND **rail**: no cure. Full-swing bursts after the
+  cut-off of 2.7 ms once, over 4 ms twice.
+- Cause, measured during the oscillation: the 74HC14's pin 7 bounces from -0.55 to
+  +0.70 V against the GND rail at ~17 MHz (pin 14 likewise, 2.61-3.73 V), although
+  the 100 nF sits in the same holes as pins 14 and 7. The whole chip moves on the
+  inductance of its supply wires, while the node is tied to the rail, so each switch
+  of the gate looks like a new input step. So it is ground bounce, coupled through the
+  chip's own GND pin, not the output coupling into the node.
+- Fix: a wire from pin 7's row to the 4.7 nF's ground point, so the node follows the
+  chip's ground. Cut-off at 0.70 ms with a burst of 2.6 us (spikes of 6-70 ns), then
+  clean 0 V to the end of the 4.5 ms window; a first run showed a few spikes over
+  ~0.1 ms (read from a screenshot). A false start at 0.54 ms in the measured run came
+  from the jumper: the input sagged to ~2.7 V and jumped back to 3.2 V just as the
+  node reached the threshold.
+
+The remaining burst is far too short to build coil current (L/R ~290 us). **Board
+rule:** route the node caps' (C 4.7 nF, C0G) and node resistors' ground straight to
+U3 pin 7 with C8 on pins 14/7, all on the ground plane, rather than through a long
+ground path. Stuck strobe released (jumper moved from 3.3 V to GND, 3 captures): the
+output stays below 0.2 V throughout, also while the input floats on the way. Not yet
+tested: ROW-LOW with the fix, and the 4.7 nF straight from pin 1 to pin 7.
 
 ## Ordering
 

@@ -249,6 +249,26 @@ VERIFIED by experiment:
   pings. Earlier (2026-11-30) a ~100 ohm contact at the module's wires gave the same
   symptom with audible "trilling" from the PD module. When it acts up: measure the S3 Pico's
   GND against R-78E pin 2 and the module screw against C1 before suspecting parts.
+- Coil power and ground off the breadboard (2026-12-06). With ~2.4 ohm in the breadboard
+  contact between C1 and the + rail, ribbon pin 26 dipped to 16.8 V per pulse. The 20 V
+  and GND nodes now sit in Wago 221 lever connectors (PD module, C1, D1, D2, both ribbons'
+  pin 26 and GND, R-78E pin 2, S3 Pico GND, scope probe grounds). Measured during a full
+  frame: pin 26 at the last panel's output header dips ~0.5 V per pulse (19.70 V idle,
+  ~19.2 V lowest), and ribbon GND rises 40 mV over each pulse (~0.06 ohm return).
+- A floating ROW4 looks like a power fault. Only the panel rows next to the PCB strip
+  flipped yellow, on all 8 panels, while every pulse still drew coil current. Cause: the
+  ROW4 wire (ribbon pin 9) had come out of GPIO6; the line floated at 0.5-1 V, which HC
+  logic at 3.3 V reads at random, sending pulses to rows 0-1 or to a bank with no rows.
+  Tell-tale: a row-dependent pattern that is the same on every panel. A staircase test
+  frame (panel row r gets r + 1 yellow dots) shows it in one photo. ROW-HIGH (260 us,
+  3.27 V), COL-H/L and the 3.3 V on pin 3 (3.16-3.38 V) were all clean.
+- The first S3 Pico died during that rewiring (2026-12-06): its power LED flashed faster
+  and faster and its pins got warm, also alone on USB and in ROM download mode. Cause not
+  found, probably an overvoltage touch while wires were moved with the PD on. Replaced by
+  a spare (no headers yet), flashed and geometry stored; it gets 192.168.42.246 instead of
+  .199 (`python_scripts/display.py` still says .199). Before fitting it: with the PD on and
+  no S3 Pico, every loose S3-side wire end must read 0 V against GND except Vsys (~4.7 V);
+  move wires only with the PD off.
 - The panel shifts the COL-SEL lines by one position from input to output header
   (input 20-24 -> output 19-23, input 19 stays on the panel), measured with a
   continuity meter on one panel. This is why a chained panel answers on the next
@@ -344,11 +364,16 @@ NOT YET VERIFIED - do not assume:
   results table in `hardware/carrier/README.md`. **Breadboard, 2026-12-05** (no panels,
   no 20 V): both channels pass the 260 us pulses unchanged (259.97-259.98 us) and cut off
   a stuck strobe at 0.50-0.92 ms (predicted 0.5-1.8 ms); release gives no stray pulse
-  (ROW-HIGH; ROW-LOW not tested). **Open problem:** the cut-off edge can oscillate at
-  ~30 MHz full swing, from none to over 3 ms, worse on ROW-LOW. A 100 uF across the
-  74HC14's supply made it longer, so not supply bounce; likely the output coupling back
-  into the high-impedance node (not verified). Next: retest with 4.7 nF from each node
-  to GND, then decide whether it goes on rev A.
+  (ROW-HIGH; ROW-LOW not tested). The cut-off edge oscillated at ~30 MHz full swing,
+  from none to over 3 ms, worse on ROW-LOW. **Rebuild, 2026-12-23** (ROW-HIGH): real
+  GPIO38 strobes on the running display pass unchanged (260.0 us, 3.30 V). Without a
+  node cap the oscillation after the cut-off lasted over 120 ms, and a 4.7 nF from the
+  node to the GND rail did not cure it. Cause, measured: ground bounce, the 74HC14's
+  pin 7 moving -0.55 to +0.70 V against the rail at ~17 MHz while the node is tied to
+  the rail. With a wire from pin 7 to the 4.7 nF's ground point: cut-off at 0.70 ms, a
+  2.6 us burst of 6-70 ns spikes, then clean. Board rule: node caps and resistors
+  ground straight to the 74HC14's pin 7. Still to test: ROW-LOW with the fix, then
+  decide whether it goes on rev A. Details in `hardware/carrier/README.md`.
 - Coil supply chains through the ribbons (fine at 0.62 A peak on 28 AWG).
 - Star ground: coil return and logic return join at one point near the power input.
 
