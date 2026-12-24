@@ -26,6 +26,7 @@ POWER = {"GND": (0.8, 0.25, 1.0, 0.5), "+20V": (0.8, 0.25, 1.0, 0.5),
          "/VSYS": (0.6, 0.25, 1.0, 0.5), "+3V3": (0.6, 0.25, 1.0, 0.5)}
 SIGNAL = (0.3, 0.2, 0.6, 0.3)
 # Reference positions (x, y, angle) for the strobe limiter's parts; None hides it.
+U3_SEAT = 3.0  # mm the DIP sits above the board: the socket's height
 CAP_MODELS = {"C4": "C_Ceramic_Blob_Blue.wrl", "C5": "C_Ceramic_Blob_Blue.wrl",
               "C8": "C_Ceramic_Blob_Blue.wrl",
               "C9": "C_Ceramic_Disc_Brown.wrl", "C10": "C_Ceramic_Disc_Brown.wrl"}
@@ -154,6 +155,11 @@ def build():
             m = pcbnew.FP_3DMODEL()
             m.m_Filename = f"${{KIPRJMOD}}/3d/R_DIN0207_P{pitch}mm_{value}.wrl"
             fp.Models().clear()
+            fp.Models().push_back(m)
+        if ref == "U3":  # the 74HC14 itself, sitting in its socket
+            m = pcbnew.FP_3DMODEL()
+            m.m_Filename = "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-14_W7.62mm.step"
+            m.m_Offset = pcbnew.VECTOR3D(0, 0, U3_SEAT)
             fp.Models().push_back(m)
         if ref in CAP_MODELS:  # the ceramics as bought, not KiCad's film-cap box
             m = pcbnew.FP_3DMODEL()
@@ -314,9 +320,11 @@ def add_silk(board):
     add_text(board, "BYPASS (NO U3)", 34.3, 78.2, 0.8)
     add_text(board, "JP1 HI", 30.48, 83.9, 0.8)
     add_text(board, "JP2 LO", 36.83, 83.9, 0.8)
-    for net, label, x, y in design.TESTPOINTS:
+    for net, label, x, y in design.TESTPOINTS:  # labels on the side towards the board edge
         if y < 10:
-            add_text(board, label, x, y + 3.2, 0.8)
+            add_text(board, label, x, y - 3.2, 0.8)
+        elif x < 20:
+            add_text(board, label, x - 4.0, y, 0.8)
         else:
             add_text(board, label, x + 4.0, y, 0.8)
     # Top edge, right of the 3V3/GND test points
