@@ -119,7 +119,7 @@ R762 = "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 HC14 = {1: "RH_MID", 2: "ROW_HIGH", 3: "RH_NODE", 4: "RH_MID", 5: "RL_NODE", 6: "RL_MID",
         7: "GND", 8: "ROW_LOW", 9: "RL_MID", 11: "GND", 13: "GND", 14: "+3V3"}
 PARTS += [
-    ("U3", "flipdot:74HC14", "74HC14", "Package_DIP:DIP-14_W7.62mm_Socket", HC14,
+    ("U3", "74xx:74HC14", "74HC14", "Package_DIP:DIP-14_W7.62mm_Socket", HC14,
      (345.44, 152.4), (LIM_X, LIM_Y, 0),
      {"Note": "In a DIP-14 socket; pull it and bridge JP1/JP2 to bypass the limiter"}),
     ("C8", "Device:C", "100nF", "Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm",

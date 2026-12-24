@@ -7,6 +7,9 @@
   0.050"), about 8 mm tall.
 - D1, a bidirectional TVS in DO-15: KiCad's DO-15 model prints a cathode band, which
   would suggest D1 has a direction. Same body (7.6 x 3.6 mm), no band.
+- The ceramic capacitors as bought (sized from photos): the 100 nF (C4, C5, C8) is a blue dipped
+  multilayer blob, about 3.8 x 2.5 x 3.8 mm; C9/C10's 4.7 nF a brown disc of about
+  4.5 mm. Both on 2.5 mm leads, so they keep their footprints.
 """
 import math
 import os
@@ -94,6 +97,56 @@ def main():
     with open(path, "w") as f:
         f.write("#VRML V2.0 utf8\n" + "".join(body))
     print("wrote", os.path.relpath(path, os.path.dirname(HERE)))
+
+    caps = {
+        "C_Ceramic_Blob_Blue.wrl": radial_cap(ellipsoid(1.9, 1.25, 1.9, 1.25, 3.3),
+                                              (0.15, 0.45, 0.80), 1.4),
+        "C_Ceramic_Disc_Brown.wrl": radial_cap(disc(2.25, 1.8, 1.25, 3.85),
+                                               (0.62, 0.25, 0.15), 1.6),
+    }
+    for name, body in caps.items():
+        path = os.path.join(OUT, name)
+        with open(path, "w") as f:
+            f.write("#VRML V2.0 utf8\n" + "".join(body))
+        print("wrote", os.path.relpath(path, os.path.dirname(HERE)))
+
+
+def ellipsoid(ax, ay, az, xc, zc):
+    """An ellipsoid centred at (xc, 0, zc)."""
+    M = 12
+    pts = [(xc, 0, zc - az)]
+    for j in range(1, M):
+        b = math.pi * j / M - math.pi / 2
+        for i in range(N):
+            a = 2 * math.pi * i / N
+            pts.append((xc + ax * math.cos(b) * math.cos(a), ay * math.cos(b) * math.sin(a),
+                        zc + az * math.sin(b)))
+    pts.append((xc, 0, zc + az))
+    top = len(pts) - 1
+    faces = [(0, 1 + (i + 1) % N, 1 + i) for i in range(N)]
+    for j in range(M - 2):
+        r0, r1 = 1 + j * N, 1 + (j + 1) * N
+        faces += [(r0 + i, r0 + (i + 1) % N, r1 + (i + 1) % N, r1 + i) for i in range(N)]
+    last = 1 + (M - 2) * N
+    faces += [(last + i, last + (i + 1) % N, top) for i in range(N)]
+    return pts, faces
+
+
+def disc(r, w, xc, zc):
+    """A disc standing upright, its faces towards +y and -y, centred at (xc, 0, zc)."""
+    pts = [(xc + r * math.cos(2 * math.pi * i / N), y, zc + r * math.sin(2 * math.pi * i / N))
+           for y in (-w / 2, w / 2) for i in range(N)]
+    faces = [(i, N + i, N + (i + 1) % N, (i + 1) % N) for i in range(N)]
+    faces.append(tuple(range(N)))
+    faces.append(tuple(range(2 * N - 1, N - 1, -1)))
+    return pts, faces
+
+
+def radial_cap(body, rgb, body_bottom):
+    """Two leads 2.5 mm apart (pad 1 at the origin, pad 2 at +x) into a body above."""
+    return [shape(cylinder(0.25, -3.0, body_bottom + 0.6), METAL),
+            shape(moved(cylinder(0.25, -3.0, body_bottom + 0.6), 2.5), METAL),
+            shape(body, rgb)]
 
 
 def along_x(mesh, zc):

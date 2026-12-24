@@ -26,10 +26,23 @@ POWER = {"GND": (0.8, 0.25, 1.0, 0.5), "+20V": (0.8, 0.25, 1.0, 0.5),
          "/VSYS": (0.6, 0.25, 1.0, 0.5), "+3V3": (0.6, 0.25, 1.0, 0.5)}
 SIGNAL = (0.3, 0.2, 0.6, 0.3)
 # Reference positions (x, y, angle) for the strobe limiter's parts; None hides it.
-LIMITER_REFS = {"U3": (design.LIM_X + 3.81, design.LIM_Y + 7.62, 90),
-                "C8": (22.88, 55.2, 0), "C9": (13.35, 68.56, 90), "C10": (13.35, 74.6, 90),
-                "C6": (33.06, 66.04, 0), "C7": (33.06, 73.66, 0),
-                "D4": (21.59, 43.18, 0), "D5": (21.59, 50.8, 0), "JP1": None, "JP2": None}
+CAP_MODELS = {"C4": "C_Ceramic_Blob_Blue.wrl", "C5": "C_Ceramic_Blob_Blue.wrl",
+              "C8": "C_Ceramic_Blob_Blue.wrl",
+              "C9": "C_Ceramic_Disc_Brown.wrl", "C10": "C_Ceramic_Disc_Brown.wrl"}
+# Reference positions (x, y, angle, justify) for parts whose label would otherwise sit
+# under the part's body (hidden in the 3D view); None hides it. Justify: L, R or C.
+LIMITER_REFS = {"U3": (design.LIM_X + 3.81, design.LIM_Y + 18.4, 0, "C"),
+                "C8": (22.88, 55.2, 0, "C"), "C9": (13.35, 68.56, 90, "C"),
+                "C10": (13.35, 74.6, 90, "C"),
+                "JP1": None, "JP2": None,
+                "R11": (76.2, 35.56, 0, "R")}
+# COL-SEL pull-downs: above their GND pads
+for _i, _x in enumerate(design.PULLDOWN_X):
+    LIMITER_REFS[f"R{_i + 1}"] = (round(_x, 2), 13.3, 0, "C")
+# the column next to ribbon B and the limiter's inputs: right of the pad nearest the S3 Pico
+for _ref, _lib, _val, _fp, _nets, _sch, (_x, _y, _rot), _extra in design.PARTS:
+    if _ref in ("R9", "R10", "R12", "R13", "D4", "D5", "R14", "R15", "C6", "C7"):
+        LIMITER_REFS[_ref] = (round(_x + 1.5, 2), _y, 0, "L")
 
 
 def mm(v):
@@ -117,7 +130,7 @@ def build():
         for k, v in fields.items():
             fp.SetField(k, v)
             fp.GetField(k).SetVisible(False)
-        if ref.startswith("R"):  # reference inside the resistor body, clear of its neighbours
+        if ref.startswith("R"):  # fallback; every resistor is placed by LIMITER_REFS below
             f = fp.Reference()
             f.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
             f.SetTextThickness(mm(0.12))
@@ -136,18 +149,26 @@ def build():
             m.m_Filename = f"${{KIPRJMOD}}/3d/TestPoint_Keystone_Miniature_{design.TP_COLOUR[value]}.wrl"
             fp.Models().clear()
             fp.Models().push_back(m)
+        if ref in CAP_MODELS:  # the ceramics as bought, not KiCad's film-cap box
+            m = pcbnew.FP_3DMODEL()
+            m.m_Filename = f"${{KIPRJMOD}}/3d/{CAP_MODELS[ref]}"
+            fp.Models().clear()
+            fp.Models().push_back(m)
         if ref == "J3":
             fp.Reference().SetPosition(pt(77.6, 77.5))
-        if ref in LIMITER_REFS:  # the limiter is packed tight: labels inside the bodies
+        if ref in LIMITER_REFS:  # placed by hand: beside the body, not under it
             if LIMITER_REFS[ref] is None:
                 fp.Reference().SetVisible(False)
             else:
-                rx, ry, ra = LIMITER_REFS[ref]
+                rx, ry, ra, rj = LIMITER_REFS[ref]
                 f = fp.Reference()
                 f.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
                 f.SetTextThickness(mm(0.12))
                 f.SetPosition(pt(rx, ry))
                 f.SetTextAngleDegrees(ra)
+                f.SetKeepUpright(False)
+                f.SetHorizJustify({"L": pcbnew.GR_TEXT_H_ALIGN_LEFT, "R": pcbnew.GR_TEXT_H_ALIGN_RIGHT,
+                                   "C": pcbnew.GR_TEXT_H_ALIGN_CENTER}[rj])
         board.Add(fp)
         for pad in fp.Pads():
             n = pin_net.get((ref, pad.GetNumber()))
