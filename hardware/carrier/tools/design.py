@@ -175,9 +175,10 @@ TESTPOINTS = [
     ("+20V", "I+", 85.09, 45.72), ("COIL_20V", "I-", 85.09, 25.4),
     ("VIN_BUCK", "VIN", 102.87, 66.04),
     # Strobe limiter: GPIO side (G-), node (N-) and a ground, in a column on the left edge.
-    ("RH_GPIO", "G-HI", 6.35, 53.34), ("RL_GPIO", "G-LO", 6.35, 57.15),
-    ("RH_NODE", "N-HI", 6.35, 60.96), ("RL_NODE", "N-LO", 6.35, 64.77),
-    ("GND", "GND", 6.35, 68.58),
+    # Same heights as the power test points on the right edge, clear of hole H3.
+    ("RH_GPIO", "G-HI", 7.62, 62.23), ("RL_GPIO", "G-LO", 7.62, 66.04),
+    ("RH_NODE", "N-HI", 7.62, 69.85), ("RL_NODE", "N-LO", 7.62, 73.66),
+    ("GND", "GND", 7.62, 77.47),
 ]
 # Loop colour per label, as ordered: Keystone 5117 blue for the strobes, 5116 green for
 # the other signals, 5004 yellow 3.3 V, 5003 orange 5 V side, 5001 black, 5000 red 20 V side.

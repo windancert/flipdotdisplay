@@ -32,8 +32,8 @@ CAP_MODELS = {"C4": "C_Ceramic_Blob_Blue.wrl", "C5": "C_Ceramic_Blob_Blue.wrl",
 # Reference positions (x, y, angle, justify) for parts whose label would otherwise sit
 # under the part's body (hidden in the 3D view); None hides it. Justify: L, R or C.
 LIMITER_REFS = {"U3": (design.LIM_X + 3.81, design.LIM_Y + 18.4, 0, "C"),
-                "C8": (22.88, 55.2, 0, "C"), "C9": (13.35, 68.56, 90, "C"),
-                "C10": (13.35, 74.6, 90, "C"),
+                "C8": (22.88, 55.2, 0, "C"), "C9": (15.24, 65.55, 0, "C"),
+                "C10": (15.24, 76.65, 0, "C"),
                 "JP1": None, "JP2": None,
                 "R11": (76.2, 35.56, 0, "R")}
 # COL-SEL pull-downs: above their GND pads
@@ -147,6 +147,12 @@ def build():
         if ref.startswith("TP"):  # KiCad has no model for the miniature loops: ours, in colour
             m = pcbnew.FP_3DMODEL()
             m.m_Filename = f"${{KIPRJMOD}}/3d/TestPoint_Keystone_Miniature_{design.TP_COLOUR[value]}.wrl"
+            fp.Models().clear()
+            fp.Models().push_back(m)
+        if ref.startswith("R") and value in ("10k", "220"):  # with their colour bands
+            pitch = "10.16" if "P10.16mm" in name else "7.62"
+            m = pcbnew.FP_3DMODEL()
+            m.m_Filename = f"${{KIPRJMOD}}/3d/R_DIN0207_P{pitch}mm_{value}.wrl"
             fp.Models().clear()
             fp.Models().push_back(m)
         if ref in CAP_MODELS:  # the ceramics as bought, not KiCad's film-cap box

@@ -10,6 +10,8 @@
 - The ceramic capacitors as bought (sized from photos): the 100 nF (C4, C5, C8) is a blue dipped
   multilayer blob, about 3.8 x 2.5 x 3.8 mm; C9/C10's 4.7 nF a brown disc of about
   4.5 mm. Both on 2.5 mm leads, so they keep their footprints.
+- The 1/4 W metal-film resistors (DIN0207, 6.3 x 2.5 mm, blue body) with their 5-band
+  colour code, one model per value and lead spacing.
 """
 import math
 import os
@@ -104,11 +106,41 @@ def main():
         "C_Ceramic_Disc_Brown.wrl": radial_cap(disc(2.25, 1.8, 1.25, 3.85),
                                                (0.62, 0.25, 0.15), 1.6),
     }
+    # the values and lead spacings on the board: 10k on both, 220 ohm on 7.62 mm only
+    for value, pitch in (("10k", "10.16"), ("10k", "7.62"), ("220", "7.62")):
+        caps[f"R_DIN0207_P{pitch}mm_{value}.wrl"] = resistor(RESISTORS[value], float(pitch))
     for name, body in caps.items():
         path = os.path.join(OUT, name)
         with open(path, "w") as f:
             f.write("#VRML V2.0 utf8\n" + "".join(body))
         print("wrote", os.path.relpath(path, os.path.dirname(HERE)))
+
+
+BAND = {"black": (0.05, 0.05, 0.05), "brown": (0.42, 0.22, 0.08), "red": (0.85, 0.08, 0.08),
+        "orange": (0.95, 0.45, 0.05), "yellow": (0.95, 0.85, 0.10), "green": (0.10, 0.55, 0.20),
+        "blue": (0.10, 0.30, 0.85), "violet": (0.55, 0.20, 0.70), "grey": (0.50, 0.50, 0.50),
+        "white": (0.95, 0.95, 0.95), "gold": (0.83, 0.68, 0.22), "silver": (0.75, 0.75, 0.78)}
+# value: 3 digits, multiplier, tolerance (1 % metal film)
+RESISTORS = {"10k": ("brown", "black", "black", "red", "brown"),
+             "220": ("red", "red", "black", "black", "brown")}
+R_BODY = (0.45, 0.65, 0.85)  # light blue lacquer
+
+
+def resistor(bands, pitch, length=6.3, r=1.25, zc=1.35):
+    """DIN0207 lying flat between pads pitch apart (pad 1 at the origin, pad 2 at +x):
+    leads bent down into the holes, four bands near one end and the tolerance band
+    apart at the other."""
+    x0 = (pitch - length) / 2
+    out = [shape(along_x(cylinder(r, x0, x0 + length), zc), R_BODY),
+           shape(along_x(cylinder(0.3, 0.0, x0), zc), METAL),
+           shape(along_x(cylinder(0.3, x0 + length, pitch), zc), METAL),
+           shape(cylinder(0.3, -3.0, zc), METAL),
+           shape(moved(cylinder(0.3, -3.0, zc), pitch), METAL)]
+    w = 0.45
+    for i, colour in enumerate(bands):
+        bx = x0 + (0.8 + 0.75 * i if i < 4 else length - 1.25)
+        out.append(shape(along_x(cylinder(r + 0.03, bx, bx + w), zc), BAND[colour]))
+    return out
 
 
 def ellipsoid(ax, ay, az, xc, zc):
